@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
+import PujaDetails from "../components/PujaDetails.jsx";
 
 const initialPujas = [
   {
@@ -28,6 +29,12 @@ const initialPujas = [
     price: 501,
     active: true,
     icon: "flame",
+    ritualType: "Vedic Archana & Aarti",
+    duration: "45 Mins",
+    location: "Garbhagriha / Temple Mandap",
+    detailLocation: "Main Garbhagriha",
+    longDescription:
+      "Special Ganesh Puja invoking Lord Vighnaharta to remove obstacles, bestow prosperity, and bring auspicious beginnings for devotees and their families.",
   },
   {
     id: 2,
@@ -184,8 +191,6 @@ function PujaIcon({ type }) {
 
 function PujaDialog({ puja, mode, onClose, onSave }) {
   const [draft, setDraft] = useState(puja || emptyPuja);
-  const readOnly = mode === "view";
-
   function update(event) {
     const { name, value, checked, type } = event.target;
     setDraft((current) => ({
@@ -196,7 +201,6 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
 
   function submit(event) {
     event.preventDefault();
-    if (readOnly) return;
     onSave({ ...draft, price: Number(draft.price) || 0 });
   }
 
@@ -218,16 +222,10 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
               id="puja-dialog-title"
               className="text-base font-bold text-temple-ink"
             >
-              {mode === "add"
-                ? "Add Puja"
-                : mode === "edit"
-                  ? "Edit Puja"
-                  : "Puja Details"}
+              {mode === "add" ? "Add Puja" : "Edit Puja"}
             </h2>
             <p className="mt-1 text-xs text-temple-brown">
-              {readOnly
-                ? "Review this puja service."
-                : "Enter the service details shown to devotees."}
+              Enter the service details shown to devotees.
             </p>
           </div>
           <button
@@ -249,8 +247,7 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
               name="name"
               value={draft.name}
               onChange={update}
-              readOnly={readOnly}
-              className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60 read-only:opacity-80"
+              className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60"
             />
           </label>
           <label className="block">
@@ -262,9 +259,8 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
               name="description"
               value={draft.description}
               onChange={update}
-              readOnly={readOnly}
               rows={3}
-              className="w-full resize-y rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60 read-only:opacity-80"
+              className="w-full resize-y rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60"
             />
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -277,8 +273,7 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
                 name="category"
                 value={draft.category}
                 onChange={update}
-                readOnly={readOnly}
-                className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60 read-only:opacity-80"
+                className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60"
               />
             </label>
             <label className="block">
@@ -292,8 +287,7 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
                 name="price"
                 value={draft.price}
                 onChange={update}
-                readOnly={readOnly}
-                className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60 read-only:opacity-80"
+                className="w-full rounded-xl bg-temple-gray px-3.5 py-3 text-xs outline-none focus:ring-2 focus:ring-temple-gold/60"
               />
             </label>
           </div>
@@ -303,7 +297,6 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
               name="active"
               checked={draft.active}
               onChange={update}
-              disabled={readOnly}
               className="accent-[#efae24]"
             />{" "}
             Available for booking
@@ -315,11 +308,9 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
             onClick={onClose}
             className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink"
           >
-            {readOnly ? "Close" : "Cancel"}
+            Cancel
           </button>
-          {!readOnly && (
-            <PrimaryActionButton type="submit">Save Puja</PrimaryActionButton>
-          )}
+          <PrimaryActionButton type="submit">Save Puja</PrimaryActionButton>
         </div>
       </form>
     </div>
@@ -331,6 +322,7 @@ export default function PujaManagement() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Categories");
   const [dialog, setDialog] = useState(null);
+  const [selectedPuja, setSelectedPuja] = useState(null);
   const categories = [
     "All Categories",
     ...new Set(pujas.map((puja) => puja.category)),
@@ -347,13 +339,43 @@ export default function PujaManagement() {
     return matchesCategory && matchesSearch;
   });
 
-  function savePuja(puja) {
+  function savePuja(puja, mode) {
+    if (!mode) return;
     setPujas((current) =>
-      dialog.mode === "add"
+      mode === "add"
         ? [...current, { ...puja, id: Date.now() }]
         : current.map((item) => (item.id === puja.id ? puja : item)),
     );
+    if (mode === "edit" && selectedPuja?.id === puja.id) {
+      setSelectedPuja(puja);
+    }
     setDialog(null);
+  }
+
+  function renderDialog() {
+    if (!dialog) return null;
+    return (
+      <PujaDialog
+        key={`${dialog.mode}-${dialog.puja.id || "new"}`}
+        mode={dialog.mode}
+        puja={dialog.puja}
+        onClose={() => setDialog(null)}
+        onSave={(puja) => savePuja(puja, dialog.mode)}
+      />
+    );
+  }
+
+  if (selectedPuja) {
+    return (
+      <>
+        <PujaDetails
+          puja={selectedPuja}
+          onBack={() => setSelectedPuja(null)}
+          onEdit={() => setDialog({ mode: "edit", puja: selectedPuja })}
+        />
+        {renderDialog()}
+      </>
+    );
   }
 
   return (
@@ -454,7 +476,7 @@ export default function PujaManagement() {
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-2">
                       <button
-                        onClick={() => setDialog({ mode: "view", puja })}
+                        onClick={() => setSelectedPuja(puja)}
                         className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink hover:bg-[#eaeae7]"
                       >
                         View
@@ -488,15 +510,7 @@ export default function PujaManagement() {
         </div>
       </section>
 
-      {dialog && (
-        <PujaDialog
-          key={`${dialog.mode}-${dialog.puja.id || "new"}`}
-          mode={dialog.mode}
-          puja={dialog.puja}
-          onClose={() => setDialog(null)}
-          onSave={savePuja}
-        />
-      )}
+      {renderDialog()}
     </main>
   );
 }
