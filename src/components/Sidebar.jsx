@@ -32,7 +32,7 @@ const navItems = [
 
 export default function Sidebar({ active, onNavigate }) {
   return (
-    <aside className="flex w-[220px] shrink-0 flex-col border-r border-temple-border-soft bg-temple-white px-3 py-5 text-temple-slate max-lg:w-[190px] max-md:w-[58px] max-md:px-1.5 max-md:py-3">
+    <aside className="fixed inset-y-0 left-0 z-20 flex h-screen w-[220px] shrink-0 flex-col overflow-y-auto border-r border-temple-border-soft bg-temple-white px-3 py-5 text-temple-slate max-lg:w-[190px] max-md:w-[58px] max-md:px-1.5 max-md:py-3">
       <div className="mb-6 flex h-10 items-center gap-2.5 px-1.5 max-md:justify-center max-md:px-0">
         <div className="grid size-8 shrink-0 place-items-center rounded-full border border-temple-cream bg-temple-cream text-lg text-temple-gold-dark">
           <img

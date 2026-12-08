@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --color-temple-brown: #504534;
@@ -16,6 +24,7 @@
   --color-temple-blue-soft: #d6e0f6;
   --color-temple-gold-dark: #7d5800;
   --color-temple-heading: #242321;
+  --color-temple-content: #f9f9f7;
 }
 
 .temple-card {
@@ -23,6 +32,10 @@
   border-radius: 0.75rem;
   background-color: var(--color-temple-white);
   box-shadow: 0 1px 2px rgba(33, 30, 22, 0.04);
+}
+
+.temple-card-shadow {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
 }
 
 @layer utilities {
@@ -82,6 +95,9 @@
   }
   .bg-temple-gray {
     background-color: var(--color-temple-gray);
+  }
+  .bg-temple-content {
+    background-color: var(--color-temple-content);
   }
   .bg-temple-white {
     background-color: var(--color-temple-white);
