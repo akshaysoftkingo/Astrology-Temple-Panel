@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-temple-brown: #504534;
+  --color-temple-ink: #1a1c1b;
+  --color-temple-gold: #efae24;
+  --color-temple-slate: #555f71;
+  --color-temple-cream: #ffdeac;
+  --color-temple-green: #047857;
+  --color-temple-green-soft: #ecfdf5;
+  --color-temple-blue: #1d4ed8;
+  --color-temple-gray: #f4f4f2;
+  --color-temple-white: #ffffff;
+  --color-temple-border: #e2e3e1;
+  --color-temple-blue-soft: #d6e0f6;
+  --color-temple-gold-dark: #7d5800;
+  --color-temple-heading: #242321;
+}
+
+.temple-card {
+  border: 1px solid var(--color-temple-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-temple-white);
+  box-shadow: 0 1px 2px rgba(33, 30, 22, 0.04);
+}
+
+@layer utilities {
+  .text-temple-brown {
+    color: var(--color-temple-brown);
+  }
+  .text-temple-ink {
+    color: var(--color-temple-ink);
+  }
+  .text-temple-gold {
+    color: var(--color-temple-gold);
+  }
+  .text-temple-slate {
+    color: var(--color-temple-slate);
+  }
+  .text-temple-green {
+    color: var(--color-temple-green);
+  }
+  .text-temple-blue {
+    color: var(--color-temple-blue);
+  }
+  .text-temple-gold-dark {
+    color: var(--color-temple-gold-dark);
+  }
+  .text-temple-heading {
+    color: var(--color-temple-heading);
+  }
+  .text-temple-white {
+    color: var(--color-temple-white);
+  }
+  .bg-temple-brown {
+    background-color: var(--color-temple-brown);
+  }
+  .bg-temple-cream {
+    background-color: var(--color-temple-cream);
+  }
+  .bg-temple-ink {
+    background-color: var(--color-temple-ink);
+  }
+  .bg-temple-gold {
+    background-color: var(--color-temple-gold);
+  }
+  .bg-temple-slate {
+    background-color: var(--color-temple-slate);
+  }
+  .bg-temple-cream {
+    background-color: var(--color-temple-cream);
+  }
+  .bg-temple-green {
+    background-color: var(--color-temple-green);
+  }
+  .bg-temple-green-soft {
+    background-color: var(--color-temple-green-soft);
+  }
+  .bg-temple-blue {
+    background-color: var(--color-temple-blue);
+  }
+  .bg-temple-gray {
+    background-color: var(--color-temple-gray);
+  }
+  .bg-temple-white {
+    background-color: var(--color-temple-white);
+  }
+  .bg-temple-blue-soft {
+    background-color: var(--color-temple-blue-soft);
+  }
+  .bg-temple-gold-dark {
+    background-color: var(--color-temple-gold-dark);
+  }
+  .border-temple-border {
+    border-color: var(--color-temple-border);
+  }
+  .border-temple-gold {
+    border-color: var(--color-temple-gold);
+  }
+  .border-temple-blue-soft {
+    border-color: var(--color-temple-blue-soft);
+  }
+  .border-temple-border-soft {
+    border-color: var(--color-temple-border);
+  }
+  .border-temple-cream {
+    border-color: var(--color-temple-cream);
+  }
+  .hover\:bg-temple-cream:hover {
+    background-color: var(--color-temple-cream);
+  }
+  .hover\:text-temple-ink:hover {
+    color: var(--color-temple-ink);
+  }
+}
