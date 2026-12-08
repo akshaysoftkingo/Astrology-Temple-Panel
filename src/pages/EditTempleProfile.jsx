@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
+import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
 import TempleProfileSummary from "../components/TempleProfileSummary.jsx";
 import TempleProfileSections from "../components/TempleProfileSections.jsx";
 
@@ -14,12 +15,9 @@ function ActionButtons({ onCancel }) {
       >
         Cancel
       </button>
-      <button
-        type="submit"
-        className="inline-flex items-center gap-2 rounded-xl bg-temple-gold px-4 py-2 text-xs font-semibold text-temple-gold-dark shadow-sm hover:brightness-95"
-      >
-        <CheckCircle2 size={15} aria-hidden="true" /> Save Changes
-      </button>
+      <PrimaryActionButton type="submit" icon={CheckCircle2}>
+        Save Changes
+      </PrimaryActionButton>
     </div>
   );
 }
