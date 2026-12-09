@@ -16,6 +16,8 @@ import AddEventPage from "../pages/AddEventPage.jsx";
 import FestivalCalendarPage from "../pages/FestivalCalendarPage.jsx";
 import BookingManagement from "../pages/BookingManagement.jsx";
 import BookingDetailsPage from "../pages/BookingDetailsPage.jsx";
+import OrderManagement from "../pages/OrderManagement.jsx";
+import OrderDetailsPage from "../pages/OrderDetailsPage.jsx";
 
 export const appRoutes = [
   {
@@ -62,6 +64,16 @@ export const appRoutes = [
     name: "Booking Details",
     path: "/bookings/:bookingId",
     component: BookingDetailsPage,
+  },
+  {
+    name: "Order Management",
+    path: "/orders",
+    component: OrderManagement,
+  },
+  {
+    name: "Order Details",
+    path: "/orders/:orderId",
+    component: OrderDetailsPage,
   },
   {
     name: "Add Event",

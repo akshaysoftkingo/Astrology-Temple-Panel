@@ -17,6 +17,7 @@ import { initialPrasadItems } from "./data/prasad.js";
 import { initialDonations } from "./data/donations.js";
 import { initialEvents } from "./data/events.js";
 import { initialBookings } from "./data/bookings.js";
+import { initialOrders } from "./data/orders.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
@@ -28,6 +29,7 @@ export default function App() {
   const [donations, setDonations] = useState(initialDonations);
   const [events, setEvents] = useState(initialEvents);
   const [bookings, setBookings] = useState(initialBookings);
+  const [orders, setOrders] = useState(initialOrders);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -40,15 +42,17 @@ export default function App() {
         ? "Live Darshan & Puja"
         : currentRoute?.name === "Customize Live Stream"
           ? "Live Darshan & Puja"
-      : currentRoute?.name === "Add Prasad"
-        ? "Prasad"
-        : currentRoute?.name === "Add Event"
-          ? "Events"
-          : location.pathname.startsWith("/bookings/")
-            ? "Bookings"
-          : location.pathname.startsWith("/puja/")
-            ? "Puja"
-            : currentRoute?.name || "Dashboard";
+          : currentRoute?.name === "Add Prasad"
+            ? "Prasad"
+            : currentRoute?.name === "Add Event"
+              ? "Events"
+              : location.pathname.startsWith("/bookings/")
+                ? "Bookings"
+                : location.pathname.startsWith("/orders")
+                  ? "Order Management"
+                  : location.pathname.startsWith("/puja/")
+                    ? "Puja"
+                    : currentRoute?.name || "Dashboard";
 
   function handleNavigation(name) {
     const selectedRoute = appRoutes.find((route) => route.name === name);
@@ -82,6 +86,8 @@ export default function App() {
                 setEvents={setEvents}
                 bookings={bookings}
                 setBookings={setBookings}
+                orders={orders}
+                setOrders={setOrders}
               />
             }
           />
