@@ -15,6 +15,7 @@ import { initialLiveSchedule } from "./pages/LiveDarshanPujaPage.jsx";
 import { initialLiveStream } from "./data/liveStream.js";
 import { initialPrasadItems } from "./data/prasad.js";
 import { initialDonations } from "./data/donations.js";
+import { initialEvents } from "./data/events.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
@@ -24,6 +25,7 @@ export default function App() {
   const [darshanLive, setDarshanLive] = useState(true);
   const [prasadItems, setPrasadItems] = useState(initialPrasadItems);
   const [donations, setDonations] = useState(initialDonations);
+  const [events, setEvents] = useState(initialEvents);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -38,6 +40,8 @@ export default function App() {
           ? "Live Darshan & Puja"
       : currentRoute?.name === "Add Prasad"
         ? "Prasad"
+        : currentRoute?.name === "Add Event"
+          ? "Events"
           : location.pathname.startsWith("/puja/")
             ? "Puja"
             : currentRoute?.name || "Dashboard";
@@ -70,6 +74,8 @@ export default function App() {
                 setPrasadItems={setPrasadItems}
                 donations={donations}
                 setDonations={setDonations}
+                events={events}
+                setEvents={setEvents}
               />
             }
           />

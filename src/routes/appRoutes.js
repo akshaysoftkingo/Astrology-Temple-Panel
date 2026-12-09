@@ -11,6 +11,8 @@ import CustomizeLiveStreamPage from "../pages/CustomizeLiveStreamPage.jsx";
 import PrasadManagement from "../pages/PrasadManagement.jsx";
 import AddPrasadPage from "../pages/AddPrasadPage.jsx";
 import DonationManagement from "../pages/DonationManagement.jsx";
+import EventManagement from "../pages/EventManagement.jsx";
+import AddEventPage from "../pages/AddEventPage.jsx";
 
 export const appRoutes = [
   {
@@ -37,6 +39,16 @@ export const appRoutes = [
     name: "Donation",
     path: "/donation",
     component: DonationManagement,
+  },
+  {
+    name: "Events",
+    path: "/events",
+    component: EventManagement,
+  },
+  {
+    name: "Add Event",
+    path: "/events/new",
+    component: AddEventPage,
   },
   {
     name: "Add Prasad",
