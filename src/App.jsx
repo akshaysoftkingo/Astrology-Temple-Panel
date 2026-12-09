@@ -13,6 +13,7 @@ import { TempleProfile } from "./data/templeProfile.js";
 import { initialPujas } from "./pages/PujaManagement.jsx";
 import { initialLiveSchedule } from "./pages/LiveDarshanPujaPage.jsx";
 import { initialLiveStream } from "./data/liveStream.js";
+import { initialPrasadItems } from "./data/prasad.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
@@ -20,6 +21,7 @@ export default function App() {
   const [liveSchedule, setLiveSchedule] = useState(initialLiveSchedule);
   const [liveStream, setLiveStream] = useState(initialLiveStream);
   const [darshanLive, setDarshanLive] = useState(true);
+  const [prasadItems, setPrasadItems] = useState(initialPrasadItems);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -30,11 +32,11 @@ export default function App() {
       ? "Temple Profile"
       : currentRoute?.name === "Schedule Live Puja"
         ? "Live Darshan & Puja"
-      : currentRoute?.name === "Customize Live Stream"
-        ? "Live Darshan & Puja"
-      : location.pathname.startsWith("/puja/")
-        ? "Puja"
-      : currentRoute?.name || "Dashboard";
+        : currentRoute?.name === "Customize Live Stream"
+          ? "Live Darshan & Puja"
+          : location.pathname.startsWith("/puja/")
+            ? "Puja"
+            : currentRoute?.name || "Dashboard";
 
   function handleNavigation(name) {
     const selectedRoute = appRoutes.find((route) => route.name === name);
@@ -48,7 +50,22 @@ export default function App() {
           <Route
             key={name}
             path={path}
-            element={<Component profile={profile} setProfile={setProfile} pujas={pujas} setPujas={setPujas} schedule={liveSchedule} setSchedule={setLiveSchedule} stream={liveStream} setStream={setLiveStream} darshanLive={darshanLive} setDarshanLive={setDarshanLive} />}
+            element={
+              <Component
+                profile={profile}
+                setProfile={setProfile}
+                pujas={pujas}
+                setPujas={setPujas}
+                schedule={liveSchedule}
+                setSchedule={setLiveSchedule}
+                stream={liveStream}
+                setStream={setLiveStream}
+                darshanLive={darshanLive}
+                setDarshanLive={setDarshanLive}
+                prasadItems={prasadItems}
+                setPrasadItems={setPrasadItems}
+              />
+            }
           />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
