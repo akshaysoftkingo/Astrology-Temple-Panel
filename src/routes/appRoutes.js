@@ -5,6 +5,7 @@ import PujaManagement from "../pages/PujaManagement.jsx";
 import PujaDetailsPage from "../pages/PujaDetailsPage.jsx";
 import EditPuja from "../pages/EditPuja.jsx";
 import AddPuja from "../pages/AddPuja.jsx";
+import LiveDarshanPujaPage from "../pages/LiveDarshanPujaPage.jsx";
 
 export const appRoutes = [
   {
@@ -26,6 +27,11 @@ export const appRoutes = [
     name: "Add Puja",
     path: "/puja/new",
     component: AddPuja,
+  },
+  {
+    name: "Live Darshan & Puja",
+    path: "/live-darshan-puja",
+    component: LiveDarshanPujaPage,
   },
   {
     name: "Puja Details",
