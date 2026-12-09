@@ -339,16 +339,13 @@ export default function PujaManagement() {
     return matchesCategory && matchesSearch;
   });
 
-  function savePuja(puja, mode) {
-    if (!mode) return;
+  function addPuja(puja) {
     setPujas((current) =>
-      mode === "add"
-        ? [...current, { ...puja, id: Date.now() }]
-        : current.map((item) => (item.id === puja.id ? puja : item)),
+      dialog.mode === "edit"
+        ? current.map((item) => (item.id === puja.id ? puja : item))
+        : [...current, { ...puja, id: Date.now() }],
     );
-    if (mode === "edit" && selectedPuja?.id === puja.id) {
-      setSelectedPuja(puja);
-    }
+    if (selectedPuja?.id === puja.id) setSelectedPuja(puja);
     setDialog(null);
   }
 
@@ -360,7 +357,7 @@ export default function PujaManagement() {
         mode={dialog.mode}
         puja={dialog.puja}
         onClose={() => setDialog(null)}
-        onSave={(puja) => savePuja(puja, dialog.mode)}
+        onSave={addPuja}
       />
     );
   }

@@ -11,37 +11,10 @@ import {
 } from "lucide-react";
 
 import PrimaryActionButton from "./PrimaryActionButton.jsx";
-
-const sampleSamagri = [
-  "Ganesh Idol (Pooja Vigraha)",
-  "Fresh Flowers & Garlands",
-  "Coconut (Shriphal)",
-  "Seasonal Fruits",
-  "Modak & Sweet Prasad",
-  "Diya & Pure Desi Ghee",
-  "Incense Sticks (Agarbatti) & Dhoop",
-  "Sacred Kalash & Ganga Jal",
-  "Puja Thali, Roli & Akshat",
-  "Camphor (Karpur) for Aarti",
-];
-
-const samplePhotos = [
-  [
-    "Main Shrine Deity",
-    "Lord Ganesh idol decorated in yellow marigolds & kumkum",
-    "/images/puja-1.svg",
-  ],
-  [
-    "Aarti Thali & Deepam",
-    "Brass Aarti thali with camphor flame and sacred samagri",
-    "/images/puja-2.svg",
-  ],
-  [
-    "Altar Arrangements",
-    "Garbhagriha entrance mandap with sacred brass bells",
-    "/images/puja-3.svg",
-  ],
-];
+import {
+  defaultPujaPhotos,
+  defaultPujaSamagri,
+} from "../data/pujaDetailsDefaults.js";
 
 function DetailValue({ label, children }) {
   return (
@@ -218,7 +191,7 @@ export default function PujaDetails({ puja, onBack, onEdit }) {
           subtitle="Sample samagri items and arrangements managed by the temple for this puja ritual."
         />
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {sampleSamagri.map((item) => (
+          {(puja.samagri || defaultPujaSamagri).map((item) => (
             <li
               key={item}
               className="flex items-center gap-3 rounded-xl bg-temple-gray p-3 text-sm text-temple-ink"
@@ -244,26 +217,26 @@ export default function PujaDetails({ puja, onBack, onEdit }) {
           subtitle="Temple ritual photos and sacred decor references."
         />
         <div className="grid gap-8 md:grid-cols-3">
-          {samplePhotos.map(([title, caption, image], index) => (
+          {(puja.photos || defaultPujaPhotos).map((photo, index) => (
             <figure
-              key={title}
+              key={photo.name}
               className="overflow-hidden rounded-xl border border-temple-border-soft"
             >
               <div
                 className={`relative h-56 overflow-hidden sm:h-64 ${index === 1 ? "bg-[#482615]" : index === 2 ? "bg-[#18263b]" : "bg-[#70451e]"}`}
               >
                 <img
-                  src={image}
-                  alt=""
+                  src={photo.src}
+                  alt={photo.name}
                   className="h-full w-full object-cover opacity-80"
                   height={20}
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-8 text-sm font-semibold text-white">
-                  {title}
+                  {photo.label}
                 </figcaption>
               </div>
               <p className="p-3 text-xs leading-5 text-temple-brown font-medium">
-                {caption}
+                {photo.name}
               </p>
             </figure>
           ))}
