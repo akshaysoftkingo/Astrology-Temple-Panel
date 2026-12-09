@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   BookOpen,
   CircleDot,
@@ -18,9 +19,8 @@ import {
 } from "lucide-react";
 
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
-import PujaDetails from "../components/PujaDetails.jsx";
 
-const initialPujas = [
+export const initialPujas = [
   {
     id: 1,
     name: "Ganesh Puja",
@@ -189,8 +189,8 @@ function PujaIcon({ type }) {
   );
 }
 
-function PujaDialog({ puja, mode, onClose, onSave }) {
-  const [draft, setDraft] = useState(puja || emptyPuja);
+function PujaDialog({ onClose, onSave }) {
+  const [draft, setDraft] = useState(emptyPuja);
   function update(event) {
     const { name, value, checked, type } = event.target;
     setDraft((current) => ({
@@ -222,7 +222,7 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
               id="puja-dialog-title"
               className="text-base font-bold text-temple-ink"
             >
-              {mode === "add" ? "Add Puja" : "Edit Puja"}
+              Add Puja
             </h2>
             <p className="mt-1 text-xs text-temple-brown">
               Enter the service details shown to devotees.
@@ -317,12 +317,11 @@ function PujaDialog({ puja, mode, onClose, onSave }) {
   );
 }
 
-export default function PujaManagement() {
-  const [pujas, setPujas] = useState(initialPujas);
+export default function PujaManagement({ pujas, setPujas }) {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Categories");
   const [dialog, setDialog] = useState(null);
-  const [selectedPuja, setSelectedPuja] = useState(null);
   const categories = [
     "All Categories",
     ...new Set(pujas.map((puja) => puja.category)),
@@ -340,12 +339,7 @@ export default function PujaManagement() {
   });
 
   function addPuja(puja) {
-    setPujas((current) =>
-      dialog.mode === "edit"
-        ? current.map((item) => (item.id === puja.id ? puja : item))
-        : [...current, { ...puja, id: Date.now() }],
-    );
-    if (selectedPuja?.id === puja.id) setSelectedPuja(puja);
+    setPujas((current) => [...current, { ...puja, id: Date.now() }]);
     setDialog(null);
   }
 
@@ -353,25 +347,9 @@ export default function PujaManagement() {
     if (!dialog) return null;
     return (
       <PujaDialog
-        key={`${dialog.mode}-${dialog.puja.id || "new"}`}
-        mode={dialog.mode}
-        puja={dialog.puja}
         onClose={() => setDialog(null)}
         onSave={addPuja}
       />
-    );
-  }
-
-  if (selectedPuja) {
-    return (
-      <>
-        <PujaDetails
-          puja={selectedPuja}
-          onBack={() => setSelectedPuja(null)}
-          onEdit={() => setDialog({ mode: "edit", puja: selectedPuja })}
-        />
-        {renderDialog()}
-      </>
     );
   }
 
@@ -388,7 +366,7 @@ export default function PujaManagement() {
         </div>
         <PrimaryActionButton
           icon={Plus}
-          onClick={() => setDialog({ mode: "add", puja: emptyPuja })}
+          onClick={() => setDialog(true)}
         >
           Add Puja
         </PrimaryActionButton>
@@ -473,13 +451,15 @@ export default function PujaManagement() {
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-2">
                       <button
-                        onClick={() => setSelectedPuja(puja)}
+                        onClick={() =>
+                          navigate(`/puja/${puja.id}`, { state: { puja } })
+                        }
                         className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink hover:bg-[#eaeae7]"
                       >
                         View
                       </button>
                       <button
-                        onClick={() => setDialog({ mode: "edit", puja })}
+                        onClick={() => navigate(`/puja/${puja.id}/edit`, { state: { puja } })}
                         className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-gold-dark hover:bg-[#eaeae7]"
                       >
                         Edit

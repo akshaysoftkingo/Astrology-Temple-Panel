@@ -13,18 +13,18 @@ export const defaultPujaSamagri = [
 
 export const defaultPujaPhotos = [
   {
-    name: "Maha Ganapati Idol",
-    label: "Primary Cover",
+    title: "Main Shrine Deity",
+    description: "Lord Ganesh idol decorated in yellow marigolds & kumkum",
     src: "/images/puja-1.svg",
   },
   {
-    name: "Naivedya Thali",
-    label: "Arrangement",
+    title: "Aarti Thali & Deepam",
+    description: "Brass Aarti thali with camphor flame and sacred samagri",
     src: "/images/puja-2.svg",
   },
   {
-    name: "Garbhagriha Mandap",
-    label: "Altar View",
+    title: "Altar Arrangements",
+    description: "Garbhagriha entrance mandap with sacred brass bells",
     src: "/images/puja-3.svg",
   },
 ];

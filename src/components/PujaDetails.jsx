@@ -3,7 +3,6 @@ import {
   BookOpenText,
   Check,
   Clock3,
-  Images,
   MapPin,
   Pencil,
   Package,
@@ -11,6 +10,8 @@ import {
 } from "lucide-react";
 
 import PrimaryActionButton from "./PrimaryActionButton.jsx";
+import PujaSectionHeader from "./PujaSectionHeader.jsx";
+import PujaPhotosSection from "./PujaPhotosSection.jsx";
 import {
   defaultPujaPhotos,
   defaultPujaSamagri,
@@ -24,20 +25,6 @@ function DetailValue({ label, children }) {
       </p>
       <div className="mt-1.5 text-sm font-semibold text-temple-ink">
         {children}
-      </div>
-    </div>
-  );
-}
-
-function SectionHeader({ icon: Icon = BookOpenText, title, subtitle }) {
-  return (
-    <div className="mb-5 flex items-center gap-3 border-b border-temple-border-soft pb-4">
-      <span className="grid size-9 place-items-center rounded-xl bg-temple-gray text-temple-gold-dark">
-        <Icon size={18} />
-      </span>
-      <div>
-        <h2 className="text-base font-semibold text-temple-ink">{title}</h2>
-        <p className="text-xs text-temple-brown">{subtitle}</p>
       </div>
     </div>
   );
@@ -151,9 +138,11 @@ export default function PujaDetails({ puja, onBack, onEdit }) {
       </section>
 
       <section className="temple-card mb-5 p-5 sm:p-6">
-        <SectionHeader
+        <PujaSectionHeader
+          icon={BookOpenText}
           title="Puja Information"
           subtitle="Core setup details and configuration for devotee bookings and ritual schedule."
+          divider
         />
         <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
           <DetailValue label="Puja Name">{puja.name}</DetailValue>
@@ -185,10 +174,11 @@ export default function PujaDetails({ puja, onBack, onEdit }) {
       </section>
 
       <section className="temple-card mb-5 p-5 sm:p-6">
-        <SectionHeader
+        <PujaSectionHeader
           icon={Package}
           title="Puja Samagri & Arrangements"
           subtitle="Sample samagri items and arrangements managed by the temple for this puja ritual."
+          divider
         />
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {(puja.samagri || defaultPujaSamagri).map((item) => (
@@ -210,38 +200,7 @@ export default function PujaDetails({ puja, onBack, onEdit }) {
         </p>
       </section>
 
-      <section className="temple-card p-5 sm:p-6">
-        <SectionHeader
-          icon={Images}
-          title="Puja Photos"
-          subtitle="Temple ritual photos and sacred decor references."
-        />
-        <div className="grid gap-8 md:grid-cols-3">
-          {(puja.photos || defaultPujaPhotos).map((photo, index) => (
-            <figure
-              key={photo.name}
-              className="overflow-hidden rounded-xl border border-temple-border-soft"
-            >
-              <div
-                className={`relative h-56 overflow-hidden sm:h-64 ${index === 1 ? "bg-[#482615]" : index === 2 ? "bg-[#18263b]" : "bg-[#70451e]"}`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.name}
-                  className="h-full w-full object-cover opacity-80"
-                  height={20}
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-8 text-sm font-semibold text-white">
-                  {photo.label}
-                </figcaption>
-              </div>
-              <p className="p-3 text-xs leading-5 text-temple-brown font-medium">
-                {photo.name}
-              </p>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <PujaPhotosSection photos={puja.photos || defaultPujaPhotos} />
     </main>
   );
 }
