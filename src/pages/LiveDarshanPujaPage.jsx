@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
+import { initialLiveStream } from "../data/liveStream.js";
 
 export const initialLiveSchedule = [
   {
@@ -242,17 +243,11 @@ function FormField({ label, children }) {
   );
 }
 
-export default function LiveDarshanPujaPage({ schedule, setSchedule }) {
+export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStream, setStream, darshanLive, setDarshanLive }) {
   const navigate = useNavigate();
-  const [darshanLive, setDarshanLive] = useState(true);
   const [pujaLive, setPujaLive] = useState(true);
   const [archives] = useState(initialArchives);
   const [modal, setModal] = useState(null);
-  const [stream, setStream] = useState({
-    name: "Daily Temple Darshan",
-    camera: "Camera 01: Main Garbhagriha Deity",
-    location: "Main Garbhagriha",
-  });
   const [filter, setFilter] = useState("All Types");
   const [page, setPage] = useState(1);
   const [selectedArchive, setSelectedArchive] = useState(null);
@@ -298,11 +293,11 @@ export default function LiveDarshanPujaPage({ schedule, setSchedule }) {
           </PrimaryActionButton>
           <button
             type="button"
-            onClick={() => setDarshanLive((current) => !current)}
+            onClick={() => navigate("/live-darshan-puja/start")}
             className="inline-flex items-center gap-2 rounded-xl bg-temple-gold-dark px-4 py-2 text-xs font-semibold text-white hover:brightness-95"
           >
             <Video size={15} />
-            {darshanLive ? "Stop Darshan Live" : "Start Darshan Live"}
+            Start Darshan Live
           </button>
         </div>
       </header>

@@ -12,11 +12,14 @@ import { appRoutes } from "./routes/appRoutes.js";
 import { TempleProfile } from "./data/templeProfile.js";
 import { initialPujas } from "./pages/PujaManagement.jsx";
 import { initialLiveSchedule } from "./pages/LiveDarshanPujaPage.jsx";
+import { initialLiveStream } from "./data/liveStream.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
   const [pujas, setPujas] = useState(initialPujas);
   const [liveSchedule, setLiveSchedule] = useState(initialLiveSchedule);
+  const [liveStream, setLiveStream] = useState(initialLiveStream);
+  const [darshanLive, setDarshanLive] = useState(true);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -26,6 +29,8 @@ export default function App() {
     currentRoute?.name === "Edit Temple Profile"
       ? "Temple Profile"
       : currentRoute?.name === "Schedule Live Puja"
+        ? "Live Darshan & Puja"
+      : currentRoute?.name === "Customize Live Stream"
         ? "Live Darshan & Puja"
       : location.pathname.startsWith("/puja/")
         ? "Puja"
@@ -43,7 +48,7 @@ export default function App() {
           <Route
             key={name}
             path={path}
-            element={<Component profile={profile} setProfile={setProfile} pujas={pujas} setPujas={setPujas} schedule={liveSchedule} setSchedule={setLiveSchedule} />}
+            element={<Component profile={profile} setProfile={setProfile} pujas={pujas} setPujas={setPujas} schedule={liveSchedule} setSchedule={setLiveSchedule} stream={liveStream} setStream={setLiveStream} darshanLive={darshanLive} setDarshanLive={setDarshanLive} />}
           />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />

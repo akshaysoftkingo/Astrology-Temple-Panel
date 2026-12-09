@@ -8,7 +8,7 @@ export default function PujaSectionHeader({
 }) {
   return (
     <div
-      className={`flex items-start justify-between gap-4 ${divider ? "mb-5 border-b border-temple-border-soft pb-4" : "pb-4"}`}
+      className={`flex items-start justify-between gap-4 ${divider ? "mb-5 border-b border-temple-border-soft" : ""}`}
     >
       <div className="flex items-center gap-3">
         <span
@@ -24,7 +24,9 @@ export default function PujaSectionHeader({
         </div>
       </div>
       {(step || action) && (
-        <div className={`shrink-0 ${step && action ? "flex flex-col items-end gap-2" : ""}`}>
+        <div
+          className={`shrink-0 ${step && action ? "flex flex-col items-end gap-2" : ""}`}
+        >
           {step && (
             <span className="text-[11px] font-bold tracking-wide text-temple-brown">
               {step} OF 4
