@@ -10,6 +10,7 @@ import ScheduleLivePujaPage from "../pages/ScheduleLivePujaPage.jsx";
 import CustomizeLiveStreamPage from "../pages/CustomizeLiveStreamPage.jsx";
 import PrasadManagement from "../pages/PrasadManagement.jsx";
 import AddPrasadPage from "../pages/AddPrasadPage.jsx";
+import DonationManagement from "../pages/DonationManagement.jsx";
 
 export const appRoutes = [
   {
@@ -31,6 +32,11 @@ export const appRoutes = [
     name: "Prasad",
     path: "/prasad",
     component: PrasadManagement,
+  },
+  {
+    name: "Donation",
+    path: "/donation",
+    component: DonationManagement,
   },
   {
     name: "Add Prasad",
