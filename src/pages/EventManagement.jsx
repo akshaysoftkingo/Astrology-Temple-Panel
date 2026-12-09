@@ -5,9 +5,8 @@ import {
   CalendarClock,
   CalendarHeart,
   Check,
-  Eye,
   Megaphone,
-  Pencil,
+  MoreVertical,
   Plus,
   Search,
   X,
@@ -181,6 +180,7 @@ export default function EventManagement({ events = [], setEvents }) {
   const [status, setStatus] = useState("All Statuses");
   const [page, setPage] = useState(1);
   const [dialog, setDialog] = useState(undefined);
+  const [openActionId, setOpenActionId] = useState(null);
   const pageSize = 7;
   const filtered = useMemo(
     () =>
@@ -329,25 +329,44 @@ export default function EventManagement({ events = [], setEvents }) {
                       {event.status}
                     </span>
                   </td>
-                  <td className="px-4 py-4">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        aria-label={`View ${event.name}`}
-                        onClick={() => setDialog({ ...event, _viewOnly: true })}
-                        className="rounded-lg p-1.5 text-temple-brown hover:bg-temple-gray"
-                      >
-                        <Eye size={16} />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Edit ${event.name}`}
-                        onClick={() => setDialog(event)}
-                        className="rounded-lg p-1.5 text-temple-brown hover:bg-temple-gray"
-                      >
-                        <Pencil size={15} />
-                      </button>
-                    </div>
+                  <td className="relative px-4 py-4 text-right">
+                    <button
+                      type="button"
+                      aria-label={`Actions for ${event.name}`}
+                      aria-expanded={openActionId === event.id}
+                      onClick={() =>
+                        setOpenActionId((current) =>
+                          current === event.id ? null : event.id,
+                        )
+                      }
+                      className="rounded-lg p-1.5 text-temple-brown hover:bg-temple-gray"
+                    >
+                      <MoreVertical size={17} />
+                    </button>
+                    {openActionId === event.id && (
+                      <div className="absolute right-8 top-1/2 z-10 w-24 -translate-y-1/2 rounded-xl border border-temple-border-soft bg-white p-1.5 text-left shadow-lg">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDialog({ ...event, _viewOnly: true });
+                            setOpenActionId(null);
+                          }}
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDialog(event);
+                            setOpenActionId(null);
+                          }}
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

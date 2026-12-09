@@ -8,6 +8,7 @@ import {
   Flower2,
   Infinity,
   Leaf,
+  MoreVertical,
   Orbit,
   Plus,
   Search,
@@ -183,6 +184,7 @@ export default function PujaManagement({ pujas }) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Categories");
+  const [openActionId, setOpenActionId] = useState(null);
   const categories = [
     "All Categories",
     ...new Set(pujas.map((puja) => puja.category)),
@@ -291,25 +293,44 @@ export default function PujaManagement({ pujas }) {
                       {puja.active ? "Active" : "Inactive"}
                     </span>
                   </td>
-                  <td className="px-5 py-4">
-                    <div className="flex items-center justify-end gap-2">
-                      <button
-                        onClick={() =>
-                          navigate(`/puja/${puja.id}`, { state: { puja } })
-                        }
-                        className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink hover:bg-[#eaeae7]"
-                      >
-                        View
-                      </button>
-                      <button
-                        onClick={() =>
-                          navigate(`/puja/${puja.id}/edit`, { state: { puja } })
-                        }
-                        className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-gold-dark hover:bg-[#eaeae7]"
-                      >
-                        Edit
-                      </button>
-                    </div>
+                  <td className="relative px-5 py-4 text-right">
+                    <button
+                      type="button"
+                      aria-label={`Actions for ${puja.name}`}
+                      aria-expanded={openActionId === puja.id}
+                      onClick={() =>
+                        setOpenActionId((current) =>
+                          current === puja.id ? null : puja.id,
+                        )
+                      }
+                      className="rounded-lg p-1.5 text-temple-brown hover:bg-temple-gray"
+                    >
+                      <MoreVertical size={17} />
+                    </button>
+                    {openActionId === puja.id && (
+                      <div className="absolute right-8 top-1/2 z-10 w-24 -translate-y-1/2 rounded-xl border border-temple-border-soft bg-white p-1.5 text-left shadow-lg">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate(`/puja/${puja.id}`, { state: { puja } })
+                          }
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate(`/puja/${puja.id}/edit`, {
+                              state: { puja },
+                            })
+                          }
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

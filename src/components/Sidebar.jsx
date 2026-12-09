@@ -66,15 +66,6 @@ export default function Sidebar({ active, onNavigate }) {
           </button>
         ))}
       </nav>
-      <button className="mt-auto rounded-xl border border-temple-border-soft bg-temple-gray p-2.5 text-left text-[11px] text-temple-ink max-md:grid max-md:place-items-center max-md:p-2">
-        <span className="block font-semibold max-md:hidden">Need Support?</span>
-        <span className="block text-temple-slate max-md:hidden">
-          Trusted Helpdesk
-        </span>
-        <span className="hidden max-md:block">
-          <CircleHelp size={16} />
-        </span>
-      </button>
     </aside>
   );
 }

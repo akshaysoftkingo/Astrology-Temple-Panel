@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import {
   CalendarDays,
   Check,
-  Eye,
   IndianRupee,
   HandHeart,
   Plus,
@@ -12,6 +11,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  MoreVertical,
 } from "lucide-react";
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
 
@@ -180,6 +180,7 @@ export default function DonationManagement({ donations = [], setDonations }) {
   const [status, setStatus] = useState("All Statuses");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(undefined);
+  const [openActionId, setOpenActionId] = useState(null);
   const pageSize = 7;
   const filtered = useMemo(
     () =>
@@ -372,14 +373,34 @@ export default function DonationManagement({ donations = [], setDonations }) {
                       {donation.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="relative px-4 py-3.5 text-right">
                     <button
                       type="button"
-                      onClick={() => setSelected(donation)}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-temple-gold-dark"
+                      aria-label={`Actions for ${donation.id}`}
+                      aria-expanded={openActionId === donation.id}
+                      onClick={() =>
+                        setOpenActionId((current) =>
+                          current === donation.id ? null : donation.id,
+                        )
+                      }
+                      className="rounded-lg p-1.5 text-temple-brown hover:bg-temple-gray"
                     >
-                      View <Eye size={15} />
+                      <MoreVertical size={17} />
                     </button>
+                    {openActionId === donation.id && (
+                      <div className="absolute right-8 top-1/2 z-10 w-28 -translate-y-1/2 rounded-xl border border-temple-border-soft bg-white p-1.5 text-left shadow-lg">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelected(donation);
+                            setOpenActionId(null);
+                          }}
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          View{" "}
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

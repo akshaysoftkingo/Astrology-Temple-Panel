@@ -324,7 +324,7 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
         />
       </div>
 
-      <section className="temple-card p-4 sm:p-5">
+      <section className="temple-card p-3 sm:p-4">
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-temple-cream text-temple-gold-dark">
@@ -370,11 +370,12 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
           </div>
         </header>
 
-        <div className="relative overflow-hidden rounded-xl bg-[#17120d]">
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.12fr)]">
+          <div className="relative min-h-[136px] overflow-hidden rounded-xl bg-[#17120d] sm:min-h-[150px]">
           <img
             src="/images/live-darshan.svg"
             alt="Live view of the temple shrine"
-            className="h-40 w-full object-cover sm:h-52"
+            className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/35" />
           <div className="absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-white sm:inset-x-4 sm:top-4">
@@ -409,39 +410,31 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
               </button>
             </div>
           </div>
-        </div>
-
-        <div className="mt-4 grid gap-3 rounded-xl bg-temple-gray p-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Detail
-            label="Stream Name"
-            value={stream.name}
-            sub="Standard mandir feed"
-          />
-          <Detail
-            label="Video Source"
-            value="Main Temple Camera"
-            sub="IP-Cam 01 Garbhagriha"
-          />
-          <Detail
-            label="Temple Location"
-            value={stream.location}
-            sub="Primary Inner Altar"
-          />
-          <div>
-            <p className="text-[10px] font-semibold text-temple-brown">
-              Stream Status
-            </p>
-            <p
-              className={`mt-1 inline-flex items-center gap-2 text-sm font-semibold ${darshanLive ? "text-temple-green" : "text-temple-brown"}`}
-            >
-              <i
-                className={`size-2 rounded-full ${darshanLive ? "bg-temple-green" : "bg-temple-brown"}`}
-              />
-              {darshanLive ? "Active & Broadcasting" : "Stream Offline"}
-            </p>
-            <p className="mt-0.5 text-xs text-temple-brown">
-              {darshanLive ? "Started 05:30 AM IST" : "Ready to start"}
-            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-2">
+            <div className="flex min-h-[56px] min-w-0 items-center gap-1.5 rounded-xl bg-temple-gray p-1.5 sm:gap-2 sm:p-2">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-temple-gold-dark sm:size-8"><Video size={15} /></span>
+              <Detail label="Stream Name" value={stream.name} sub="Standard mandir feed" />
+            </div>
+            <div className="flex min-h-[56px] min-w-0 items-center gap-1.5 rounded-xl bg-temple-gray p-1.5 sm:gap-2 sm:p-2">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-temple-gold-dark sm:size-8"><Video size={15} /></span>
+              <Detail label="Video Source" value="Main Temple Camera" sub="IP-Cam 01 Garbhagriha" />
+            </div>
+            <div className="flex min-h-[56px] min-w-0 items-center gap-1.5 rounded-xl bg-temple-gray p-1.5 sm:gap-2 sm:p-2">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-temple-gold-dark sm:size-8"><MapPin size={15} /></span>
+              <Detail label="Temple Location" value={stream.location} sub="Primary Inner Altar" />
+            </div>
+            <div className="flex min-h-[56px] min-w-0 items-center gap-1.5 rounded-xl bg-temple-gray p-1.5 sm:gap-2 sm:p-2">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-temple-gold-dark sm:size-8"><Signal size={15} /></span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold text-temple-brown">Stream Status</p>
+                <p className={`mt-1 truncate text-xs font-semibold ${darshanLive ? "text-temple-green" : "text-temple-brown"}`}>
+                  <i className={`mr-1.5 inline-block size-2 rounded-full ${darshanLive ? "bg-temple-green" : "bg-temple-brown"}`} />
+                  {darshanLive ? "Active & Broadcasting" : "Stream Offline"}
+                </p>
+                <p className="mt-0.5 text-[10px] text-temple-brown">{darshanLive ? "Started 05:30 AM IST" : "Ready to start"}</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
