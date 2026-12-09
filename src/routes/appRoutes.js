@@ -4,6 +4,7 @@ import EditTempleProfile from "../pages/EditTempleProfile.jsx";
 import PujaManagement from "../pages/PujaManagement.jsx";
 import PujaDetailsPage from "../pages/PujaDetailsPage.jsx";
 import EditPuja from "../pages/EditPuja.jsx";
+import AddPuja from "../pages/AddPuja.jsx";
 
 export const appRoutes = [
   {
@@ -20,6 +21,11 @@ export const appRoutes = [
     name: "Puja",
     path: "/puja",
     component: PujaManagement,
+  },
+  {
+    name: "Add Puja",
+    path: "/puja/new",
+    component: AddPuja,
   },
   {
     name: "Puja Details",

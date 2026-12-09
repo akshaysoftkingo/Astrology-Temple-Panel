@@ -4,6 +4,7 @@ export default function PujaSectionHeader({
   subtitle,
   step,
   divider = false,
+  action,
 }) {
   return (
     <div
@@ -22,10 +23,15 @@ export default function PujaSectionHeader({
           </p>
         </div>
       </div>
-      {step && (
-        <span className="shrink-0 text-[11px] font-bold tracking-wide text-temple-brown">
-          {step} OF 4
-        </span>
+      {(step || action) && (
+        <div className={`shrink-0 ${step && action ? "flex flex-col items-end gap-2" : ""}`}>
+          {step && (
+            <span className="text-[11px] font-bold tracking-wide text-temple-brown">
+              {step} OF 4
+            </span>
+          )}
+          {action}
+        </div>
       )}
     </div>
   );
