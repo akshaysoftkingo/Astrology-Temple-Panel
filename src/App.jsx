@@ -34,6 +34,8 @@ export default function App() {
         ? "Live Darshan & Puja"
         : currentRoute?.name === "Customize Live Stream"
           ? "Live Darshan & Puja"
+      : currentRoute?.name === "Add Prasad"
+        ? "Prasad"
           : location.pathname.startsWith("/puja/")
             ? "Puja"
             : currentRoute?.name || "Dashboard";

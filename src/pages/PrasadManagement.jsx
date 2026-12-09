@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Award,
   Check,
@@ -152,6 +153,7 @@ function PrasadModal({ item, onClose, onSave }) {
 }
 
 export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All Status");
   const [modalItem, setModalItem] = useState(undefined);
@@ -200,12 +202,11 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
           <h1 className="text-xl font-bold tracking-tight text-temple-ink sm:text-2xl">
             Prasad Management
           </h1>
-          <p className="mt-1 max-w-sm text-xs leading-5 text-temple-brown sm:text-sm">
-            Manage prasad items and offerings
-            <br className="hidden sm:block" /> available at your temple.
+          <p className="mt-1 whitespace-nowrap text-xs leading-5 text-temple-brown sm:text-sm">
+            Manage prasad items and offerings available at your temple.
           </p>
         </div>
-        <PrimaryActionButton icon={Plus} onClick={() => setModalItem(null)}>
+        <PrimaryActionButton icon={Plus} onClick={() => navigate("/prasad/new")}>
           Add Prasad
         </PrimaryActionButton>
       </header>
