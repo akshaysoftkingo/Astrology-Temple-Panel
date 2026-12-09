@@ -151,15 +151,15 @@ const pujaIcons = {
 };
 
 const iconTones = {
-  flame: "bg-[#fff0d6] text-temple-gold-dark",
+  flame: "bg-temple-cream text-temple-gold-dark",
   drop: "bg-[#edf2ff] text-[#596477]",
-  book: "bg-[#fff0d6] text-temple-gold-dark",
-  flower: "bg-[#fff0d6] text-temple-gold-dark",
+  book: "bg-temple-cream text-temple-gold-dark",
+  flower: "bg-temple-cream text-temple-gold-dark",
   orbit: "bg-[#eeeeec] text-[#596477]",
-  shield: "bg-[#fff0d6] text-temple-gold-dark",
-  sparkles: "bg-[#fff0d6] text-temple-gold-dark",
+  shield: "bg-temple-cream text-temple-gold-dark",
+  sparkles: "bg-temple-cream text-temple-gold-dark",
   infinity: "bg-[#edf2ff] text-[#596477]",
-  sun: "bg-[#fff0d6] text-temple-gold-dark",
+  sun: "bg-temple-cream text-temple-gold-dark",
   circle: "bg-[#edf2ff] text-[#596477]",
   leaf: "bg-[#eaf6ed] text-[#527653]",
 };
@@ -210,10 +210,7 @@ export default function PujaManagement({ pujas }) {
             Manage the puja services offered by your temple.
           </p>
         </div>
-        <PrimaryActionButton
-          icon={Plus}
-          onClick={() => navigate("/puja/new")}
-        >
+        <PrimaryActionButton icon={Plus} onClick={() => navigate("/puja/new")}>
           Add Puja
         </PrimaryActionButton>
       </header>
@@ -286,10 +283,10 @@ export default function PujaManagement({ pujas }) {
                   </td>
                   <td className="px-4 py-4">
                     <span
-                      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${puja.active ? "bg-[#ffe0ad] text-[#493400]" : "bg-[#eeedea] text-temple-brown"}`}
+                      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${puja.active ? "bg-temple-cream text-temple-gold-dark" : "bg-temple-gray text-temple-brown"}`}
                     >
                       <span
-                        className={`size-2 rounded-full ${puja.active ? "bg-temple-gold-dark" : "bg-[#c9b99e]"}`}
+                        className={`size-2 rounded-full ${puja.active ? "bg-temple-gold-dark" : "bg-temple-brown"}`}
                       />
                       {puja.active ? "Active" : "Inactive"}
                     </span>
@@ -305,7 +302,9 @@ export default function PujaManagement({ pujas }) {
                         View
                       </button>
                       <button
-                        onClick={() => navigate(`/puja/${puja.id}/edit`, { state: { puja } })}
+                        onClick={() =>
+                          navigate(`/puja/${puja.id}/edit`, { state: { puja } })
+                        }
                         className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-gold-dark hover:bg-[#eaeae7]"
                       >
                         Edit

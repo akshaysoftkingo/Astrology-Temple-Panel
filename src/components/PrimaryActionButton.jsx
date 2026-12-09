@@ -9,7 +9,7 @@ export default function PrimaryActionButton({
     <button
       type={type}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-temple-gold px-4 py-2 text-xs font-semibold text-temple-gold-dark shadow-sm hover:brightness-95 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-temple-gold px-4 py-2 text-xs font-semibold shadow-sm hover:brightness-95 ${className}`}
     >
       {Icon && <Icon size={15} aria-hidden="true" />}
       {children}

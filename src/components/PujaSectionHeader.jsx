@@ -12,7 +12,7 @@ export default function PujaSectionHeader({
     >
       <div className="flex items-center gap-3">
         <span
-          className={`grid size-9 shrink-0 place-items-center rounded-xl ${divider ? "bg-temple-gray text-temple-gold-dark" : "bg-[#fff1d9] text-temple-gold-dark"}`}
+          className={`grid size-9 shrink-0 place-items-center rounded-xl ${divider ? "bg-temple-gray text-temple-gold-dark" : "bg-temple-cream text-temple-gold-dark"}`}
         >
           <Icon size={18} />
         </span>

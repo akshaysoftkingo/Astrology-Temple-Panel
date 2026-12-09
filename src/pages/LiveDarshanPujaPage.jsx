@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Archive,
   CalendarDays,
@@ -31,7 +32,7 @@ import {
 
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
 
-const initialSchedule = [
+export const initialLiveSchedule = [
   {
     id: 1,
     puja: "Ganesh Puja",
@@ -73,7 +74,7 @@ const initialArchives = [
     source: "Main Garbhagriha IP-Cam",
     date: "08 Dec 2026",
     duration: "Full Day Feed",
-    status: "Ended",
+    status: "Completed",
   },
   {
     id: 2,
@@ -103,7 +104,7 @@ const initialArchives = [
     source: "Main Temple Camera",
     date: "06 Dec 2026",
     duration: "30 Mins",
-    status: "Ended",
+    status: "Completed",
   },
   {
     id: 5,
@@ -135,7 +136,7 @@ function StatCard({ title, value, caption, icon: Icon, live = false }) {
         </div>
       </div>
       <span
-        className={`relative grid size-11 shrink-0 place-items-center rounded-xl ${live ? "bg-[#fff0d6] text-temple-gold-dark" : "bg-temple-gray text-temple-brown"}`}
+        className={`relative grid size-11 shrink-0 place-items-center rounded-xl ${live ? "bg-temple-cream text-temple-gold-dark" : "bg-temple-gray text-temple-brown"}`}
       >
         <Icon size={21} />
         {live && (
@@ -241,22 +242,15 @@ function FormField({ label, children }) {
   );
 }
 
-export default function LiveDarshanPujaPage() {
+export default function LiveDarshanPujaPage({ schedule, setSchedule }) {
+  const navigate = useNavigate();
   const [darshanLive, setDarshanLive] = useState(true);
   const [pujaLive, setPujaLive] = useState(true);
-  const [schedule, setSchedule] = useState(initialSchedule);
   const [archives] = useState(initialArchives);
   const [modal, setModal] = useState(null);
   const [stream, setStream] = useState({
     name: "Daily Temple Darshan",
     camera: "Camera 01: Main Garbhagriha Deity",
-    location: "Main Garbhagriha",
-  });
-  const [scheduleDraft, setScheduleDraft] = useState({
-    puja: "",
-    priest: "",
-    date: "",
-    time: "",
     location: "Main Garbhagriha",
   });
   const [filter, setFilter] = useState("All Types");
@@ -272,32 +266,6 @@ export default function LiveDarshanPujaPage() {
   );
   const visibleArchives = filteredArchives.slice((page - 1) * 3, page * 3);
   const activeCount = Number(darshanLive) + Number(pujaLive);
-
-  function saveSchedule(event) {
-    event.preventDefault();
-    setSchedule((current) => [
-      ...current,
-      {
-        ...scheduleDraft,
-        id: Date.now(),
-        subtitle: "Live puja session",
-        status: "Scheduled",
-        date: new Date(`${scheduleDraft.date}T00:00:00`).toLocaleDateString(
-          "en-IN",
-          { day: "2-digit", month: "short", year: "numeric" },
-        ),
-        time: `${scheduleDraft.time} IST`,
-      },
-    ]);
-    setScheduleDraft({
-      puja: "",
-      priest: "",
-      date: "",
-      time: "",
-      location: "Main Garbhagriha",
-    });
-    setModal(null);
-  }
 
   function saveStream(event) {
     event.preventDefault();
@@ -322,7 +290,10 @@ export default function LiveDarshanPujaPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <PrimaryActionButton icon={Plus} onClick={() => setModal("schedule")}>
+          <PrimaryActionButton
+            icon={Plus}
+            onClick={() => navigate("/live-darshan-puja/schedule")}
+          >
             Schedule Live Puja
           </PrimaryActionButton>
           <button
@@ -361,7 +332,7 @@ export default function LiveDarshanPujaPage() {
       <section className="temple-card p-4 sm:p-5">
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#fff0d6] text-temple-gold-dark">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-temple-cream text-temple-gold-dark">
               <MapPin size={18} />
             </span>
             <div className="min-w-0">
@@ -483,7 +454,7 @@ export default function LiveDarshanPujaPage() {
       <section className="temple-card p-4 sm:p-5">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#fff0d6] text-temple-gold-dark">
+            <span className="grid size-9 place-items-center rounded-xl bg-temple-cream text-temple-gold-dark">
               <Flame size={18} />
             </span>
             <div>
@@ -491,7 +462,7 @@ export default function LiveDarshanPujaPage() {
                 <h2 className="text-base font-semibold text-temple-ink">
                   Active Ritual Session
                 </h2>
-                <span className="rounded-full bg-[#fff0d6] px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
+                <span className="rounded-full bg-temple-cream px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
                   ● LIVE PUJA BROADCAST
                 </span>
               </div>
@@ -605,7 +576,7 @@ export default function LiveDarshanPujaPage() {
           action={
             <button
               type="button"
-              onClick={() => setModal("schedule")}
+              onClick={() => setModal("roster")}
               className="inline-flex items-center gap-2 rounded-xl bg-temple-gray px-3 py-2 text-xs font-semibold text-temple-ink"
             >
               <CalendarDays size={14} />
@@ -654,7 +625,7 @@ export default function LiveDarshanPujaPage() {
                     {row.location}
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-[#fff0d6] px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
+                    <span className="rounded-full bg-temple-cream px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
                       {row.status}
                     </span>
                   </td>
@@ -732,7 +703,7 @@ export default function LiveDarshanPujaPage() {
                     <span>{row.subtitle}</span>
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded bg-[#fff0d6] px-2 py-1 text-[10px] font-semibold text-temple-gold-dark">
+                    <span className="rounded bg-temple-cream px-2 py-1 text-[10px] font-semibold text-temple-gold-dark">
                       {row.type}
                     </span>
                   </td>
@@ -795,84 +766,27 @@ export default function LiveDarshanPujaPage() {
         </footer>
       </section>
 
-      {modal === "schedule" && (
+      {modal === "roster" && (
         <Modal
-          title="Schedule Live Puja"
+          title="Priest Roster"
           onClose={() => setModal(null)}
-          onSubmit={saveSchedule}
-          submitLabel="Schedule Puja"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setModal(null);
+          }}
+          submitLabel="Done"
         >
-          <FormField label="Puja Name">
-            <input
-              required
-              className={inputClass}
-              value={scheduleDraft.puja}
-              onChange={(event) =>
-                setScheduleDraft((current) => ({
-                  ...current,
-                  puja: event.target.value,
-                }))
-              }
-              placeholder="Enter puja name"
-            />
-          </FormField>
-          <FormField label="Assigned Pandit">
-            <input
-              required
-              className={inputClass}
-              value={scheduleDraft.priest}
-              onChange={(event) =>
-                setScheduleDraft((current) => ({
-                  ...current,
-                  priest: event.target.value,
-                }))
-              }
-              placeholder="Pandit name"
-            />
-          </FormField>
-          <div className="grid grid-cols-2 gap-3">
-            <FormField label="Date">
-              <input
-                required
-                type="date"
-                className={inputClass}
-                value={scheduleDraft.date}
-                onChange={(event) =>
-                  setScheduleDraft((current) => ({
-                    ...current,
-                    date: event.target.value,
-                  }))
-                }
-              />
-            </FormField>
-            <FormField label="Time">
-              <input
-                required
-                type="time"
-                className={inputClass}
-                value={scheduleDraft.time}
-                onChange={(event) =>
-                  setScheduleDraft((current) => ({
-                    ...current,
-                    time: event.target.value,
-                  }))
-                }
-              />
-            </FormField>
-          </div>
-          <FormField label="Temple Location">
-            <input
-              required
-              className={inputClass}
-              value={scheduleDraft.location}
-              onChange={(event) =>
-                setScheduleDraft((current) => ({
-                  ...current,
-                  location: event.target.value,
-                }))
-              }
-            />
-          </FormField>
+          <ul className="space-y-2 text-xs text-temple-ink">
+            {[
+              "Pt. Rameshwar Shastri · Head Priest",
+              "Pt. Rahul Sharma · Archana & Sankalp",
+              "Pt. Amit Joshi · Abhishek & Havan",
+            ].map((priest) => (
+              <li key={priest} className="rounded-xl bg-temple-gray p-3">
+                {priest}
+              </li>
+            ))}
+          </ul>
         </Modal>
       )}
 
