@@ -16,6 +16,7 @@ import { initialLiveStream } from "./data/liveStream.js";
 import { initialPrasadItems } from "./data/prasad.js";
 import { initialDonations } from "./data/donations.js";
 import { initialEvents } from "./data/events.js";
+import { initialBookings } from "./data/bookings.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
@@ -26,6 +27,7 @@ export default function App() {
   const [prasadItems, setPrasadItems] = useState(initialPrasadItems);
   const [donations, setDonations] = useState(initialDonations);
   const [events, setEvents] = useState(initialEvents);
+  const [bookings, setBookings] = useState(initialBookings);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -42,6 +44,8 @@ export default function App() {
         ? "Prasad"
         : currentRoute?.name === "Add Event"
           ? "Events"
+          : location.pathname.startsWith("/bookings/")
+            ? "Bookings"
           : location.pathname.startsWith("/puja/")
             ? "Puja"
             : currentRoute?.name || "Dashboard";
@@ -76,6 +80,8 @@ export default function App() {
                 setDonations={setDonations}
                 events={events}
                 setEvents={setEvents}
+                bookings={bookings}
+                setBookings={setBookings}
               />
             }
           />

@@ -13,6 +13,9 @@ import AddPrasadPage from "../pages/AddPrasadPage.jsx";
 import DonationManagement from "../pages/DonationManagement.jsx";
 import EventManagement from "../pages/EventManagement.jsx";
 import AddEventPage from "../pages/AddEventPage.jsx";
+import FestivalCalendarPage from "../pages/FestivalCalendarPage.jsx";
+import BookingManagement from "../pages/BookingManagement.jsx";
+import BookingDetailsPage from "../pages/BookingDetailsPage.jsx";
 
 export const appRoutes = [
   {
@@ -44,6 +47,21 @@ export const appRoutes = [
     name: "Events",
     path: "/events",
     component: EventManagement,
+  },
+  {
+    name: "Festival Calendar",
+    path: "/festival-calendar",
+    component: FestivalCalendarPage,
+  },
+  {
+    name: "Bookings",
+    path: "/bookings",
+    component: BookingManagement,
+  },
+  {
+    name: "Booking Details",
+    path: "/bookings/:bookingId",
+    component: BookingDetailsPage,
   },
   {
     name: "Add Event",
