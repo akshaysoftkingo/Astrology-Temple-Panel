@@ -372,44 +372,44 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
 
         <div className="grid gap-3 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.12fr)]">
           <div className="relative min-h-[136px] overflow-hidden rounded-xl bg-[#17120d] sm:min-h-[150px]">
-          <img
-            src="/images/live-darshan.svg"
-            alt="Live view of the temple shrine"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/35" />
-          <div className="absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-white sm:inset-x-4 sm:top-4">
-            <span className="rounded-full bg-black/55 px-2.5 py-1">
-              <MapPin className="mr-1 inline" size={12} />
-              {stream.location}
-            </span>
-            {darshanLive && (
-              <span className="rounded bg-red-600 px-2 py-1">● LIVE</span>
-            )}
-            <span className="rounded-full bg-black/55 px-2.5 py-1">
-              1080p HD
-            </span>
-            <span className="rounded-full bg-black/55 px-2.5 py-1">
-              <Eye className="mr-1 inline" size={12} />
-              1,842 Devotees
-            </span>
-          </div>
-          <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 text-white sm:inset-x-4 sm:bottom-4">
-            <p className="text-sm font-semibold sm:text-base">
-              {stream.name} – Altar Primary Stream
-            </p>
-            <div className="flex shrink-0 items-center gap-2 rounded-lg bg-black/55 p-2">
-              <Volume2 size={15} />
-              <Settings2 size={15} />
-              <button
-                type="button"
-                aria-label="Preview broadcast"
-                className="text-white"
-              >
-                <Maximize size={17} />
-              </button>
+            <img
+              src="/images/live-darshan.svg"
+              alt="Live view of the temple shrine"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/35" />
+            <div className="absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-white sm:inset-x-4 sm:top-4">
+              <span className="rounded-full bg-black/55 px-2.5 py-1">
+                <MapPin className="mr-1 inline" size={12} />
+                {stream.location}
+              </span>
+              {darshanLive && (
+                <span className="rounded bg-red-600 px-2 py-1">● LIVE</span>
+              )}
+              <span className="rounded-full bg-black/55 px-2.5 py-1">
+                1080p HD
+              </span>
+              <span className="rounded-full bg-black/55 px-2.5 py-1">
+                <Eye className="mr-1 inline" size={12} />
+                1,842 Devotees
+              </span>
             </div>
-          </div>
+            <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 text-white sm:inset-x-4 sm:bottom-4">
+              <p className="text-sm font-semibold sm:text-base">
+                {stream.name} – Altar Primary Stream
+              </p>
+              <div className="flex shrink-0 items-center gap-2 rounded-lg bg-black/55 p-2">
+                <Volume2 size={15} />
+                <Settings2 size={15} />
+                <button
+                  type="button"
+                  aria-label="Preview broadcast"
+                  className="text-white"
+                >
+                  <Maximize size={17} />
+                </button>
+              </div>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-2">
             <div className="flex min-h-[56px] min-w-0 items-center gap-1.5 rounded-xl bg-temple-gray p-1.5 sm:gap-2 sm:p-2">
@@ -573,7 +573,15 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left">
+          <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[19%]" /> {/* Puja Name */}
+              <col className="w-[19%]" /> {/* Pandit Name */}
+              <col className="w-[16%]" /> {/* Date & Time */}
+              <col className="w-[16%]" /> {/* Location */}
+              <col className="w-[18%]" /> {/* Status */}
+              <col className="w-[12%]" /> {/* Action */}
+            </colgroup>
             <thead className="bg-temple-gray text-[10px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 {[
@@ -584,7 +592,10 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                   "Status",
                   "Action",
                 ].map((heading) => (
-                  <th key={heading} className="px-3 py-3">
+                  <th
+                    key={heading}
+                    className={`px-3 py-3 ${heading === "Action" ? "text-right" : ""}`}
+                  >
                     {heading}
                   </th>
                 ))}
@@ -597,27 +608,27 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                   className="border-t border-temple-border-soft text-xs text-temple-brown"
                 >
                   <td className="px-3 py-3">
-                    <strong className="block text-temple-ink">
+                    <strong className="block truncate text-temple-ink">
                       {row.puja}
                     </strong>
-                    <span>{row.subtitle}</span>
+                    <span className="block truncate">{row.subtitle}</span>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3">{row.priest}</td>
+                  <td className="truncate whitespace-nowrap px-3 py-3">{row.priest}</td>
                   <td className="whitespace-nowrap px-3 py-3">
-                    <strong className="block text-temple-ink">
+                    <strong className="block truncate text-temple-ink">
                       {row.date}
                     </strong>
-                    {row.time}
+                    <span className="block truncate">{row.time}</span>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3">
+                  <td className="truncate whitespace-nowrap px-3 py-3">
                     {row.location}
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-temple-cream px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
+                    <span className="inline-block whitespace-nowrap rounded-full bg-temple-cream px-2.5 py-1 text-[10px] font-semibold text-temple-gold-dark">
                       {row.status}
                     </span>
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-3 py-3 text-right">
                     <button
                       type="button"
                       onClick={() =>
@@ -660,7 +671,16 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left">
+          <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[19%]" /> {/* Session Name */}
+              <col className="w-[13%]" /> {/* Type */}
+              <col className="w-[14%]" /> {/* Conducted By / Source */}
+              <col className="w-[13%]" /> {/* Date */}
+              <col className="w-[12%]" /> {/* Duration */}
+              <col className="w-[13%]" /> {/* Status */}
+              <col className="w-[13%]" /> {/* Action */}
+            </colgroup>
             <thead className="bg-temple-gray text-[10px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 {[
@@ -672,7 +692,10 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                   "Status",
                   "Action",
                 ].map((heading) => (
-                  <th key={heading} className="px-3 py-3">
+                  <th
+                    key={heading}
+                    className={`px-3 py-3 ${heading === "Action" ? "text-right" : ""}`}
+                  >
                     {heading}
                   </th>
                 ))}
@@ -685,27 +708,27 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                   className="border-t border-temple-border-soft text-xs text-temple-brown"
                 >
                   <td className="px-3 py-3">
-                    <strong className="block text-temple-ink">
+                    <strong className="block truncate text-temple-ink">
                       {row.name}
                     </strong>
-                    <span>{row.subtitle}</span>
+                    <span className="block truncate">{row.subtitle}</span>
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded bg-temple-cream px-2 py-1 text-[10px] font-semibold text-temple-gold-dark">
+                    <span className="inline-block whitespace-nowrap rounded bg-temple-cream px-2 py-1 text-[10px] font-semibold text-temple-gold-dark">
                       {row.type}
                     </span>
                   </td>
-                  <td className="px-3 py-3">{row.source}</td>
-                  <td className="whitespace-nowrap px-3 py-3">{row.date}</td>
-                  <td className="whitespace-nowrap px-3 py-3">
+                  <td className="truncate whitespace-nowrap px-3 py-3">{row.source}</td>
+                  <td className="truncate whitespace-nowrap px-3 py-3">{row.date}</td>
+                  <td className="truncate whitespace-nowrap px-3 py-3">
                     {row.duration}
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-temple-gray px-2.5 py-1 text-[10px] font-semibold text-temple-brown">
+                    <span className="inline-block whitespace-nowrap rounded-full bg-temple-gray px-2.5 py-1 text-[10px] font-semibold text-temple-brown">
                       {row.status}
                     </span>
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-3 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => setSelectedArchive(row)}

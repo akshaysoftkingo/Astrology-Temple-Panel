@@ -336,7 +336,10 @@ export default function DonationManagement({ donations = [], setDonations }) {
                   "Payment Status",
                   "Action",
                 ].map((label) => (
-                  <th key={label} className="px-4 py-3">
+                  <th
+                    key={label}
+                    className={`px-4 py-3 ${label === "Action" ? "text-right" : ""}`}
+                  >
                     {label}
                   </th>
                 ))}
@@ -428,8 +431,8 @@ export default function DonationManagement({ donations = [], setDonations }) {
             <strong className="text-temple-ink">
               {filtered.length === donations.length
                 ? (
-                    1248 + donations.filter((item) => item.isNew).length
-                  ).toLocaleString("en-IN")
+                  1248 + donations.filter((item) => item.isNew).length
+                ).toLocaleString("en-IN")
                 : filtered.length.toLocaleString("en-IN")}
             </strong>{" "}
             donations

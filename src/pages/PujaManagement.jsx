@@ -246,7 +246,14 @@ export default function PujaManagement({ pujas }) {
 
       <section className="temple-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[850px] border-collapse text-left">
+          <table className="w-full min-w-[850px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[30%]" /> {/* Puja Name */}
+              <col className="w-[20%]" /> {/* Category */}
+              <col className="w-[20%]" /> {/* Price */}
+              <col className="w-[20%]" /> {/* Status */}
+              <col className="w-[10%]" /> {/* Actions */}
+            </colgroup>
             <thead className="bg-temple-gray text-[11px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 <th className="px-5 py-4">Puja Name</th>
@@ -258,14 +265,11 @@ export default function PujaManagement({ pujas }) {
             </thead>
             <tbody>
               {filteredPujas.map((puja) => (
-                <tr
-                  key={puja.id}
-                  className="border-t border-temple-border-soft"
-                >
+                <tr key={puja.id} className="border-t border-temple-border-soft">
                   <td className="px-5 py-4">
-                    <div className="flex min-w-[340px] items-center gap-4">
+                    <div className="flex items-center gap-4">
                       <PujaIcon type={puja.icon} />
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm font-semibold text-temple-ink">
                           {puja.name}
                         </p>
@@ -285,10 +289,14 @@ export default function PujaManagement({ pujas }) {
                   </td>
                   <td className="px-4 py-4">
                     <span
-                      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${puja.active ? "bg-temple-cream text-temple-gold-dark" : "bg-temple-gray text-temple-brown"}`}
+                      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${puja.active
+                        ? "bg-temple-cream text-temple-gold-dark"
+                        : "bg-temple-gray text-temple-brown"
+                        }`}
                     >
                       <span
-                        className={`size-2 rounded-full ${puja.active ? "bg-temple-gold-dark" : "bg-temple-brown"}`}
+                        className={`size-2 rounded-full ${puja.active ? "bg-temple-gold-dark" : "bg-temple-brown"
+                          }`}
                       />
                       {puja.active ? "Active" : "Inactive"}
                     </span>
@@ -321,9 +329,7 @@ export default function PujaManagement({ pujas }) {
                         <button
                           type="button"
                           onClick={() =>
-                            navigate(`/puja/${puja.id}/edit`, {
-                              state: { puja },
-                            })
+                            navigate(`/puja/${puja.id}/edit`, { state: { puja } })
                           }
                           className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
                         >

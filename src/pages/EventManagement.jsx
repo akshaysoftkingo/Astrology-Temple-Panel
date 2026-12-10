@@ -282,7 +282,15 @@ export default function EventManagement({ events = [], setEvents }) {
 
       <section className="temple-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left">
+          <table className="w-full min-w-[760px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[25%]" /> {/* Event Name */}
+              <col className="w-[15%]" /> {/* Event Date */}
+              <col className="w-[14%]" /> {/* Time */}
+              <col className="w-[19%]" /> {/* Location */}
+              <col className="w-[14%]" /> {/* Status */}
+              <col className="w-[13%]" /> {/* Actions */}
+            </colgroup>
             <thead className="bg-temple-gray text-[10px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 {[
@@ -293,7 +301,10 @@ export default function EventManagement({ events = [], setEvents }) {
                   "Status",
                   "Actions",
                 ].map((name) => (
-                  <th key={name} className="px-4 py-3.5">
+                  <th
+                    key={name}
+                    className={`px-4 py-3.5 ${name === "Actions" ? "text-right" : ""}`}
+                  >
                     {name}
                   </th>
                 ))}
@@ -310,21 +321,24 @@ export default function EventManagement({ events = [], setEvents }) {
                       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-temple-cream text-temple-gold-dark">
                         <CalendarHeart size={17} strokeWidth={1.8} />
                       </span>
-                      <span className="font-semibold text-temple-ink">
+                      <span className="min-w-0 truncate font-semibold text-temple-ink">
                         {event.name}
                       </span>
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4">
+                  <td className="truncate whitespace-nowrap px-4 py-4">
                     {formatEventDate(event.date)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4">
+                  <td className="truncate whitespace-nowrap px-4 py-4">
                     {formatEventTime(event.time)}
                   </td>
-                  <td className="px-4 py-4">{event.location}</td>
+                  <td className="break-words px-4 py-4">{event.location}</td>
                   <td className="px-4 py-4">
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${event.status === "Upcoming" ? "bg-temple-cream text-temple-ink" : "bg-[#e9e9e7] text-temple-brown"}`}
+                      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold ${event.status === "Upcoming"
+                        ? "bg-temple-cream text-temple-ink"
+                        : "bg-[#e9e9e7] text-temple-brown"
+                        }`}
                     >
                       {event.status}
                     </span>

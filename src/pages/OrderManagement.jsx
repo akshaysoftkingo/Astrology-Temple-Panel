@@ -204,7 +204,17 @@ export default function OrderManagement({ orders = [] }) {
       </section>
       <section className="temple-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[960px] border-collapse text-left">
+          <table className="w-full min-w-[960px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[14%]" /> {/* Order ID */}
+              <col className="w-[16%]" /> {/* Devotee name */}
+              <col className="w-[24%]" /> {/* Prasad items */}
+              <col className="w-[15%]" /> {/* Order date */}
+              <col className="w-[16%]" /> {/* Total amount */}
+              <col className="w-[16%]" /> {/* Payment status */}
+              <col className="w-[10%]" /> {/* Order status */}
+              <col className="w-[10%]" /> {/* Action */}
+            </colgroup>
             <thead className="bg-temple-gray text-[10px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 {[
@@ -217,7 +227,11 @@ export default function OrderManagement({ orders = [] }) {
                   "Order status",
                   "Action",
                 ].map((label) => (
-                  <th scope="col" key={label} className="px-4 py-3">
+                  <th
+                    scope="col"
+                    key={label}
+                    className={`px-4 py-3 ${label === "Action" ? "text-right" : ""}`}
+                  >
                     {label}
                   </th>
                 ))}
@@ -229,34 +243,34 @@ export default function OrderManagement({ orders = [] }) {
                   key={order.id}
                   className="border-t border-temple-border-soft text-xs text-temple-brown hover:bg-[#fcfcfb]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3.5 font-semibold text-temple-gold-dark">
+                  <td className="truncate whitespace-nowrap px-4 py-3.5 font-semibold text-temple-gold-dark">
                     #{order.id}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
-                    <span className="inline-flex items-center gap-2 text-sm text-temple-ink">
-                      <i className="grid size-8 place-items-center rounded-full bg-temple-gray text-xs not-italic">
+                    <span className="flex min-w-0 items-center gap-2 text-sm text-temple-ink">
+                      <i className="grid size-8 shrink-0 place-items-center rounded-full bg-temple-gray text-xs not-italic">
                         {order.devotee
                           .split(/\s+/)
                           .map((part) => part[0])
                           .slice(0, 2)
                           .join("")}
                       </i>
-                      {order.devotee}
+                      <span className="truncate">{order.devotee}</span>
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-sm text-temple-ink">
+                  <td className="truncate whitespace-nowrap px-4 py-3.5 text-sm text-temple-ink">
                     {order.item}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5">
+                  <td className="truncate whitespace-nowrap px-4 py-3.5">
                     {order.date}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-sm font-semibold text-temple-ink">
+                  <td className="truncate whitespace-nowrap px-4 py-3.5 text-sm font-semibold text-temple-ink">
                     ₹{order.amount.toLocaleString("en-IN")}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="whitespace-nowrap px-4 py-3.5">
                     <Badge value={order.paymentStatus} type="payment" />
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="whitespace-nowrap px-4 py-3.5">
                     <Badge value={order.status} />
                   </td>
                   <td className="relative px-4 py-3.5 text-right">

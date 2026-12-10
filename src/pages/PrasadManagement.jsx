@@ -280,7 +280,13 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
 
       <section className="temple-card overflow-visible">
         <div className="overflow-x-auto rounded-xl">
-          <table className="w-full min-w-[620px] border-collapse text-left">
+          <table className="w-full min-w-[620px] table-fixed border-collapse text-left">
+            <colgroup>
+              <col className="w-[35%]" /> {/* Prasad Name */}
+              <col className="w-[27%]" /> {/* Price */}
+              <col className="w-[24%]" /> {/* Status */}
+              <col className="w-[14%]" /> {/* Actions */}
+            </colgroup>
             <thead className="bg-temple-gray text-[10px] font-semibold uppercase tracking-wide text-temple-brown">
               <tr>
                 <th className="px-4 py-3.5">Prasad Name</th>
@@ -300,12 +306,17 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`grid size-9 shrink-0 place-items-center rounded-xl ${item.icon === "drop" || item.icon === "lotus" ? "bg-[#e8edfb] text-temple-slate" : item.available ? "bg-[#fff2dc] text-temple-gold-dark" : "bg-[#e9e9e7] text-temple-brown"}`}
+                          className={`grid size-9 shrink-0 place-items-center rounded-xl ${item.icon === "drop" || item.icon === "lotus"
+                            ? "bg-[#e8edfb] text-temple-slate"
+                            : item.available
+                              ? "bg-[#fff2dc] text-temple-gold-dark"
+                              : "bg-[#e9e9e7] text-temple-brown"
+                            }`}
                         >
                           <Icon size={18} />
                         </span>
                         <span className="min-w-0">
-                          <strong className="block text-sm font-semibold text-temple-ink">
+                          <strong className="block truncate text-sm font-semibold text-temple-ink">
                             {item.name}
                           </strong>
                           <span className="mt-0.5 block text-xs">
@@ -314,15 +325,19 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
                         </span>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-sm font-bold text-temple-ink">
+                    <td className="truncate whitespace-nowrap px-4 py-3.5 text-sm font-bold text-temple-ink">
                       ₹{item.price}
                     </td>
                     <td className="px-4 py-3.5">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.available ? "bg-[#e8f5e9] text-[#168047]" : "bg-[#e9e9e7] text-temple-brown"}`}
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.available
+                          ? "bg-[#e8f5e9] text-[#168047]"
+                          : "bg-[#e9e9e7] text-temple-brown"
+                          }`}
                       >
                         <i
-                          className={`size-1.5 rounded-full ${item.available ? "bg-[#168047]" : "bg-temple-slate"}`}
+                          className={`size-1.5 rounded-full ${item.available ? "bg-[#168047]" : "bg-temple-slate"
+                            }`}
                         />
                         {item.available ? "Available" : "Unavailable"}
                       </span>

@@ -163,7 +163,11 @@ export default function BookingManagement({ bookings = [] }) {
                   "Status",
                   "Action",
                 ].map((label) => (
-                  <th scope="col" key={label} className="px-4 py-3">
+                  <th
+                    scope="col"
+                    key={label}
+                    className={`px-4 py-3 ${label === "Action" ? "text-right" : ""}`}
+                  >
                     {label}
                   </th>
                 ))}
