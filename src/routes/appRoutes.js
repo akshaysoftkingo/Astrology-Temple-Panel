@@ -18,6 +18,9 @@ import BookingManagement from "../pages/BookingManagement.jsx";
 import BookingDetailsPage from "../pages/BookingDetailsPage.jsx";
 import OrderManagement from "../pages/OrderManagement.jsx";
 import OrderDetailsPage from "../pages/OrderDetailsPage.jsx";
+import SettlementManagement from "../pages/SettlementManagement.jsx";
+import SettlementDetailsPage from "../pages/SettlementDetailsPage.jsx";
+import AnalyticsPage from "../pages/AnalyticsPage.jsx";
 
 export const appRoutes = [
   {
@@ -74,6 +77,21 @@ export const appRoutes = [
     name: "Order Details",
     path: "/orders/:orderId",
     component: OrderDetailsPage,
+  },
+  {
+    name: "Settlement",
+    path: "/settlements",
+    component: SettlementManagement,
+  },
+  {
+    name: "Analytics",
+    path: "/analytics",
+    component: AnalyticsPage,
+  },
+  {
+    name: "Settlement Details",
+    path: "/settlements/:settlementId",
+    component: SettlementDetailsPage,
   },
   {
     name: "Add Event",

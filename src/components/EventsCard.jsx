@@ -1,8 +1,11 @@
 import { Clock3, ExternalLink, Megaphone } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { events } from "../data/dashboard.js";
 import SectionTitle from "./SectionTitle.jsx";
 
 export default function EventsCard() {
+  const navigate = useNavigate();
+
   return (
     <section className="temple-card p-4">
       <SectionTitle
@@ -10,7 +13,10 @@ export default function EventsCard() {
         title="Upcoming Events"
         sub="Festivals and sacred ceremonies"
         action={
-          <button className="shrink-0 text-xs text-temple-ink">
+          <button
+            onClick={() => navigate("/festival-calendar")}
+            className="shrink-0 text-xs text-temple-ink cursor-pointer"
+          >
             Calendar View <ExternalLink className="inline-block" size={15} />
           </button>
         }

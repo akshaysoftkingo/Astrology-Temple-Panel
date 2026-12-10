@@ -18,6 +18,7 @@ import { initialDonations } from "./data/donations.js";
 import { initialEvents } from "./data/events.js";
 import { initialBookings } from "./data/bookings.js";
 import { initialOrders } from "./data/orders.js";
+import { initialSettlements } from "./data/settlements.js";
 
 export default function App() {
   const [profile, setProfile] = useState(TempleProfile);
@@ -30,6 +31,7 @@ export default function App() {
   const [events, setEvents] = useState(initialEvents);
   const [bookings, setBookings] = useState(initialBookings);
   const [orders, setOrders] = useState(initialOrders);
+  const [settlements] = useState(initialSettlements);
   const location = useLocation();
   const navigate = useNavigate();
   const currentRoute = appRoutes.find(
@@ -50,9 +52,11 @@ export default function App() {
                 ? "Bookings"
                 : location.pathname.startsWith("/orders")
                   ? "Order Management"
-                  : location.pathname.startsWith("/puja/")
-                    ? "Puja"
-                    : currentRoute?.name || "Dashboard";
+                  : location.pathname.startsWith("/settlements")
+                    ? "Settlement"
+                    : location.pathname.startsWith("/puja/")
+                      ? "Puja"
+                      : currentRoute?.name || "Dashboard";
 
   function handleNavigation(name) {
     const selectedRoute = appRoutes.find((route) => route.name === name);
@@ -88,6 +92,7 @@ export default function App() {
                 setBookings={setBookings}
                 orders={orders}
                 setOrders={setOrders}
+                settlements={settlements}
               />
             }
           />
