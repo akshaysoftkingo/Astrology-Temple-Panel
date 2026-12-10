@@ -1,14 +1,13 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
-  Check,
   IndianRupee,
   HandHeart,
   Plus,
   CreditCard,
   RotateCcw,
   Search,
-  X,
   ChevronLeft,
   ChevronRight,
   MoreVertical,
@@ -48,138 +47,16 @@ function Summary({ title, value, caption, icon: Icon, currency = false }) {
   );
 }
 
-function DonationDialog({ donation, onClose, onSave }) {
-  const [draft, setDraft] = useState(
-    donation || {
-      donor: "",
-      type: donationTypes[0],
-      amount: "",
-      status: "Completed",
-    },
-  );
-  const [viewOnly] = useState(Boolean(donation));
-  function submit(event) {
-    event.preventDefault();
-    onSave({ ...draft, amount: Number(draft.amount) });
-  }
-  const update = (key, value) =>
-    setDraft((current) => ({ ...current, [key]: value }));
-  return (
-    <div
-      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/40 p-4"
-      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
-    >
-      <form
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl sm:p-6"
-      >
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-temple-ink">
-              Donation Details
-            </h2>
-            {donation && (
-              <p className="mt-1 text-xs text-temple-brown">#{donation.id}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="grid size-8 place-items-center rounded-lg bg-temple-gray text-temple-brown"
-          >
-            <X size={17} />
-          </button>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="text-xs font-medium text-temple-brown">
-            Donor Name
-            <input
-              required
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 bg-white disabled:bg-temple-gray`}
-              value={draft.donor}
-              onChange={(event) => update("donor", event.target.value)}
-            />
-          </label>
-          <label className="text-xs font-medium text-temple-brown">
-            Donation Type
-            <select
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 bg-white disabled:bg-temple-gray`}
-              value={draft.type}
-              onChange={(event) => update("type", event.target.value)}
-            >
-              {donationTypes.map((type) => (
-                <option key={type}>{type}</option>
-              ))}
-            </select>
-          </label>
-          <label className="text-xs font-medium text-temple-brown">
-            Amount (₹)
-            <input
-              required
-              min="1"
-              type="number"
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 bg-white disabled:bg-temple-gray`}
-              value={draft.amount}
-              onChange={(event) => update("amount", event.target.value)}
-            />
-          </label>
-          {!viewOnly && (
-            <label className="text-xs font-medium text-temple-brown">
-              Payment Status
-              <select
-                className={`${inputClass} mt-1.5 bg-white`}
-                value={draft.status}
-                onChange={(event) => update("status", event.target.value)}
-              >
-                <option>Completed</option>
-                <option>Pending</option>
-              </select>
-            </label>
-          )}
-          {viewOnly && (
-            <div className="text-xs font-medium text-temple-brown">
-              Payment Status
-              <p className="mt-1.5 text-sm font-semibold text-temple-ink">
-                {draft.status}
-              </p>
-            </div>
-          )}
-        </div>
-        <div className="mt-6 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink"
-          >
-            {viewOnly ? "Close" : "Cancel"}
-          </button>
-          {!viewOnly && (
-            <PrimaryActionButton type="submit" icon={Check}>
-              Add Donation
-            </PrimaryActionButton>
-          )}
-        </div>
-      </form>
-    </div>
-  );
-}
-
 function formatAmount(amount) {
   return `₹${Number(amount).toLocaleString("en-IN")}`;
 }
 
 export default function DonationManagement({ donations = [], setDonations }) {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [type, setType] = useState("All Types");
   const [status, setStatus] = useState("All Statuses");
   const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState(undefined);
   const [openActionId, setOpenActionId] = useState(null);
   const pageSize = 7;
   const filtered = useMemo(
@@ -214,19 +91,6 @@ export default function DonationManagement({ donations = [], setDonations }) {
     setStatus("All Statuses");
     setPage(1);
   }
-  function addDonation(item) {
-    const now = new Date();
-    const date = `${now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}, ${now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
-    const donation = {
-      ...item,
-      id: `DON-${Date.now().toString().slice(-4)}`,
-      date,
-      isNew: true,
-    };
-    setDonations((current) => [donation, ...current]);
-    setSelected(undefined);
-    setPage(1);
-  }
 
   return (
     <main className="space-y-5 px-5 pb-8 pt-5 sm:px-7">
@@ -239,7 +103,7 @@ export default function DonationManagement({ donations = [], setDonations }) {
             Manage donations received by your temple.
           </p>
         </div>
-        <PrimaryActionButton icon={Plus} onClick={() => setSelected(null)}>
+        <PrimaryActionButton icon={Plus} onClick={() => navigate("/donation/new")}>
           Add Donation
         </PrimaryActionButton>
       </header>
@@ -395,12 +259,12 @@ export default function DonationManagement({ donations = [], setDonations }) {
                         <button
                           type="button"
                           onClick={() => {
-                            setSelected(donation);
+                            navigate(`/donation/${donation.id}`, { state: { donation } });
                             setOpenActionId(null);
                           }}
                           className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
                         >
-                          View{" "}
+                          View
                         </button>
                       </div>
                     )}
@@ -474,14 +338,6 @@ export default function DonationManagement({ donations = [], setDonations }) {
           </nav>
         </footer>
       </section>
-
-      {selected !== undefined && (
-        <DonationDialog
-          donation={selected || undefined}
-          onClose={() => setSelected(undefined)}
-          onSave={addDonation}
-        />
-      )}
     </main>
   );
 }

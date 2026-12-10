@@ -10,7 +10,10 @@ import ScheduleLivePujaPage from "../pages/ScheduleLivePujaPage.jsx";
 import CustomizeLiveStreamPage from "../pages/CustomizeLiveStreamPage.jsx";
 import PrasadManagement from "../pages/PrasadManagement.jsx";
 import AddPrasadPage from "../pages/AddPrasadPage.jsx";
+import EditPrasadPage from "../pages/EditPrasadPage.jsx";
 import DonationManagement from "../pages/DonationManagement.jsx";
+import AddDonationPage from "../pages/AddDonationPage.jsx";
+import ViewDonationPage from "../pages/ViewDonationPage.jsx";
 import EventManagement from "../pages/EventManagement.jsx";
 import AddEventPage from "../pages/AddEventPage.jsx";
 import FestivalCalendarPage from "../pages/FestivalCalendarPage.jsx";
@@ -47,6 +50,16 @@ export const appRoutes = [
     name: "Donation",
     path: "/donation",
     component: DonationManagement,
+  },
+  {
+    name: "Add Donation",
+    path: "/donation/new",
+    component: AddDonationPage,
+  },
+  {
+    name: "View Donation",
+    path: "/donation/:donationId",
+    component: ViewDonationPage,
   },
   {
     name: "Events",
@@ -102,6 +115,11 @@ export const appRoutes = [
     name: "Add Prasad",
     path: "/prasad/new",
     component: AddPrasadPage,
+  },
+  {
+    name: "Edit Prasad",
+    path: "/prasad/:prasadId/edit",
+    component: EditPrasadPage,
   },
   {
     name: "Add Puja",

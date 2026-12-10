@@ -250,7 +250,6 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
   const [modal, setModal] = useState(null);
   const [filter, setFilter] = useState("All Types");
   const [page, setPage] = useState(1);
-  const [selectedArchive, setSelectedArchive] = useState(null);
   const [showSankalp, setShowSankalp] = useState(false);
   const filteredArchives = useMemo(
     () =>
@@ -632,11 +631,7 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                     <button
                       type="button"
                       onClick={() =>
-                        setSelectedArchive({
-                          ...row,
-                          type: "Upcoming Live Puja",
-                          status: "Scheduled",
-                        })
+                        navigate(`/puja/${row.id}`, { state: { puja: row } })
                       }
                       className="whitespace-nowrap font-semibold text-temple-gold-dark"
                     >
@@ -731,7 +726,7 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
                   <td className="px-3 py-3 text-right">
                     <button
                       type="button"
-                      onClick={() => setSelectedArchive(row)}
+                      // onClick={() => setSelectedArchive(row)}
                       className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-temple-gold-dark"
                     >
                       <CirclePlay size={14} />
@@ -847,35 +842,6 @@ export default function LiveDarshanPujaPage({ schedule, stream = initialLiveStre
               }
             />
           </FormField>
-        </Modal>
-      )}
-
-      {selectedArchive && (
-        <Modal
-          title={
-            selectedArchive.type === "Upcoming Live Puja"
-              ? selectedArchive.puja
-              : selectedArchive.name
-          }
-          onClose={() => setSelectedArchive(null)}
-          onSubmit={(event) => {
-            event.preventDefault();
-            setSelectedArchive(null);
-          }}
-          submitLabel="Close"
-        >
-          <p className="text-xs text-temple-brown">
-            {selectedArchive.subtitle || "Session details"}
-          </p>
-          <div className="grid grid-cols-2 gap-3 rounded-xl bg-temple-gray p-4 text-xs">
-            <Detail label="Status" value={selectedArchive.status} />
-            <Detail label="Date" value={selectedArchive.date} />
-            <Detail
-              label="Location"
-              value={selectedArchive.location || selectedArchive.source}
-            />
-            <Detail label="Session Type" value={selectedArchive.type} />
-          </div>
         </Modal>
       )}
     </main>

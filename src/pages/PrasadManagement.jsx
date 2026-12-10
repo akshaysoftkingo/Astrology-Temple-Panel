@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Award,
-  Check,
   CheckCircle2,
   Cookie,
   Droplet,
@@ -13,7 +12,6 @@ import {
   Search,
   Sparkles,
   Utensils,
-  X,
 } from "lucide-react";
 
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
@@ -49,114 +47,10 @@ function SummaryCard({ title, count, icon: Icon, tone }) {
   );
 }
 
-function PrasadModal({ item, onClose, onSave }) {
-  const [draft, setDraft] = useState(
-    item || {
-      name: "",
-      description: "",
-      price: "",
-      available: true,
-      icon: "cookie",
-    },
-  );
-  function update(field, value) {
-    setDraft((current) => ({ ...current, [field]: value }));
-  }
-  function submit(event) {
-    event.preventDefault();
-    onSave({ ...draft, price: Number(draft.price) });
-  }
-  return (
-    <div
-      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/40 p-4"
-      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
-    >
-      <form
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="prasad-dialog-title"
-        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl sm:p-6"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <h2
-            id="prasad-dialog-title"
-            className="text-base font-bold text-temple-ink"
-          >
-            {item ? "Edit Prasad" : "Add Prasad"}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="grid size-8 place-items-center rounded-lg bg-temple-gray text-temple-brown"
-          >
-            <X size={17} />
-          </button>
-        </div>
-        <div className="space-y-4">
-          <label className="block text-xs font-medium text-temple-brown">
-            Prasad Name
-            <input
-              required
-              autoFocus
-              className={`${fieldClass} mt-1.5`}
-              value={draft.name}
-              onChange={(event) => update("name", event.target.value)}
-            />
-          </label>
-          <label className="block text-xs font-medium text-temple-brown">
-            Description
-            <input
-              required
-              className={`${fieldClass} mt-1.5`}
-              value={draft.description}
-              onChange={(event) => update("description", event.target.value)}
-            />
-          </label>
-          <label className="block text-xs font-medium text-temple-brown">
-            Price (₹)
-            <input
-              required
-              min="0"
-              type="number"
-              className={`${fieldClass} mt-1.5`}
-              value={draft.price}
-              onChange={(event) => update("price", event.target.value)}
-            />
-          </label>
-          <label className="flex items-center gap-2 text-xs font-medium text-temple-ink">
-            <input
-              type="checkbox"
-              checked={draft.available}
-              onChange={(event) => update("available", event.target.checked)}
-              className="accent-temple-gold"
-            />{" "}
-            Available for devotees
-          </label>
-        </div>
-        <div className="mt-6 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink"
-          >
-            Cancel
-          </button>
-          <PrimaryActionButton type="submit" icon={Check}>
-            {item ? "Save Changes" : "Add Prasad"}
-          </PrimaryActionButton>
-        </div>
-      </form>
-    </div>
-  );
-}
-
 export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All Status");
-  const [modalItem, setModalItem] = useState(undefined);
   const [openMenu, setOpenMenu] = useState(null);
   const [page, setPage] = useState(1);
   const pageSize = 8;
@@ -181,14 +75,6 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
     page * pageSize,
   );
 
-  function saveItem(item) {
-    if (item.id)
-      setPrasadItems((current) =>
-        current.map((entry) => (entry.id === item.id ? item : entry)),
-      );
-    else setPrasadItems((current) => [...current, { ...item, id: Date.now() }]);
-    setModalItem(undefined);
-  }
   function resetFilters() {
     setSearch("");
     setStatus("All Status");
@@ -359,7 +245,7 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
                           <button
                             type="button"
                             onClick={() => {
-                              setModalItem(item);
+                              navigate(`/prasad/${item.id}/edit`, { state: { prasad: item } });
                               setOpenMenu(null);
                             }}
                             className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
@@ -436,14 +322,6 @@ export default function PrasadManagement({ prasadItems = [], setPrasadItems }) {
           </div>
         </footer>
       </section>
-
-      {modalItem !== undefined && (
-        <PrasadModal
-          item={modalItem || undefined}
-          onClose={() => setModalItem(undefined)}
-          onSave={saveItem}
-        />
-      )}
     </main>
   );
 }

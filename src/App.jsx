@@ -46,9 +46,13 @@ export default function App() {
           ? "Live Darshan & Puja"
           : currentRoute?.name === "Add Prasad"
             ? "Prasad"
-            : currentRoute?.name === "Add Event"
-              ? "Events"
-              : location.pathname.startsWith("/bookings/")
+            : location.pathname.startsWith("/prasad/")
+              ? "Prasad"
+              : currentRoute?.name === "Add Event"
+                ? "Events"
+                : location.pathname.startsWith("/donation/")
+                  ? "Donation"
+                  : location.pathname.startsWith("/bookings/")
                 ? "Bookings"
                 : location.pathname.startsWith("/orders")
                   ? "Order Management"
