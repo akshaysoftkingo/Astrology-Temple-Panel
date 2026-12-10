@@ -50,9 +50,11 @@ export default function App() {
               ? "Prasad"
               : currentRoute?.name === "Add Event"
                 ? "Events"
-                : location.pathname.startsWith("/donation/")
-                  ? "Donation"
-                  : location.pathname.startsWith("/bookings/")
+                : location.pathname.startsWith("/events/")
+                  ? "Events"
+                  : location.pathname.startsWith("/donation/")
+                    ? "Donation"
+                    : location.pathname.startsWith("/bookings/")
                 ? "Bookings"
                 : location.pathname.startsWith("/orders")
                   ? "Order Management"

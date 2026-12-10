@@ -266,6 +266,16 @@ export default function DonationManagement({ donations = [], setDonations }) {
                         >
                           View
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigate(`/donation/${donation.id}/edit`, { state: { donation } });
+                            setOpenActionId(null);
+                          }}
+                          className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
+                        >
+                          Edit
+                        </button>
                       </div>
                     )}
                   </td>

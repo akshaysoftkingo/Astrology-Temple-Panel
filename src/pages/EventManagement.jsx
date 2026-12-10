@@ -4,12 +4,10 @@ import {
   CalendarCheck,
   CalendarClock,
   CalendarHeart,
-  Check,
   Megaphone,
   MoreVertical,
   Plus,
   Search,
-  X,
 } from "lucide-react";
 import PrimaryActionButton from "../components/PrimaryActionButton.jsx";
 import { formatEventDate, formatEventTime } from "../data/events.js";
@@ -33,153 +31,11 @@ function StatCard({ title, value, icon: Icon, tone }) {
   );
 }
 
-function EventDialog({ event, onClose, onSave }) {
-  const [draft, setDraft] = useState(
-    event || {
-      name: "",
-      date: "",
-      time: "08:00",
-      location: "Main Mandir Hall",
-      status: "Upcoming",
-      description: "",
-    },
-  );
-  const viewOnly = Boolean(event?._viewOnly);
-  const update = (key, value) =>
-    setDraft((current) => ({ ...current, [key]: value }));
-  function submit(e) {
-    e.preventDefault();
-    onSave(draft);
-  }
-  return (
-    <div
-      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/40 p-4"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <form
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl sm:p-6"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-temple-ink">
-              {viewOnly ? "Event Details" : event ? "Edit Event" : "Add Event"}
-            </h2>
-            {event && (
-              <p className="mt-1 text-xs text-temple-brown">{event.name}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="grid size-8 place-items-center rounded-lg bg-temple-gray"
-          >
-            <X size={16} />
-          </button>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="text-xs font-medium text-temple-brown sm:col-span-2">
-            Event Name
-            <input
-              required
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 disabled:bg-temple-gray`}
-              value={draft.name}
-              onChange={(e) => update("name", e.target.value)}
-            />
-          </label>
-          <label className="text-xs font-medium text-temple-brown">
-            Event Date
-            <input
-              required
-              type="date"
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 disabled:bg-temple-gray`}
-              value={draft.date}
-              onChange={(e) => update("date", e.target.value)}
-            />
-          </label>
-          <label className="text-xs font-medium text-temple-brown">
-            Time
-            <input
-              required
-              type="time"
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 disabled:bg-temple-gray`}
-              value={draft.time}
-              onChange={(e) => update("time", e.target.value)}
-            />
-          </label>
-          <label className="text-xs font-medium text-temple-brown">
-            Location
-            <input
-              required
-              disabled={viewOnly}
-              className={`${inputClass} mt-1.5 disabled:bg-temple-gray`}
-              value={draft.location}
-              onChange={(e) => update("location", e.target.value)}
-            />
-          </label>
-          {!viewOnly && (
-            <label className="text-xs font-medium text-temple-brown">
-              Status
-              <select
-                className={`${inputClass} mt-1.5`}
-                value={draft.status}
-                onChange={(e) => update("status", e.target.value)}
-              >
-                <option>Upcoming</option>
-                <option>Completed</option>
-              </select>
-            </label>
-          )}
-          {viewOnly && (
-            <p className="text-xs text-temple-brown">
-              Status
-              <strong className="mt-1 block text-sm text-temple-ink">
-                {draft.status}
-              </strong>
-            </p>
-          )}
-          <label className="text-xs font-medium text-temple-brown sm:col-span-2">
-            Description
-            <textarea
-              disabled={viewOnly}
-              rows={3}
-              className={`${inputClass} mt-1.5 resize-y disabled:bg-temple-gray`}
-              value={draft.description}
-              onChange={(e) => update("description", e.target.value)}
-            />
-          </label>
-        </div>
-        <div className="mt-6 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-temple-gray px-4 py-2 text-xs font-semibold text-temple-ink"
-          >
-            {viewOnly ? "Close" : "Cancel"}
-          </button>
-          {!viewOnly && (
-            <PrimaryActionButton type="submit" icon={Check}>
-              {event ? "Save Changes" : "Add Event"}
-            </PrimaryActionButton>
-          )}
-        </div>
-      </form>
-    </div>
-  );
-}
-
 export default function EventManagement({ events = [], setEvents }) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All Statuses");
   const [page, setPage] = useState(1);
-  const [dialog, setDialog] = useState(undefined);
   const [openActionId, setOpenActionId] = useState(null);
   const pageSize = 7;
   const filtered = useMemo(
@@ -197,16 +53,6 @@ export default function EventManagement({ events = [], setEvents }) {
   const completed = events.filter(
     (event) => event.status === "Completed",
   ).length;
-
-  function saveEvent(draft) {
-    if (draft.id)
-      setEvents((current) =>
-        current.map((event) => (event.id === draft.id ? draft : event)),
-      );
-    else setEvents((current) => [{ ...draft, id: Date.now() }, ...current]);
-    setDialog(undefined);
-    setPage(1);
-  }
 
   return (
     <main className="space-y-5 px-5 pb-8 pt-5 sm:px-7">
@@ -362,7 +208,7 @@ export default function EventManagement({ events = [], setEvents }) {
                         <button
                           type="button"
                           onClick={() => {
-                            setDialog({ ...event, _viewOnly: true });
+                            navigate(`/events/${event.id}`, { state: { event } });
                             setOpenActionId(null);
                           }}
                           className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
@@ -372,7 +218,7 @@ export default function EventManagement({ events = [], setEvents }) {
                         <button
                           type="button"
                           onClick={() => {
-                            setDialog(event);
+                            navigate(`/events/${event.id}/edit`, { state: { event } });
                             setOpenActionId(null);
                           }}
                           className="block w-full rounded-lg px-3 py-2 text-left text-xs text-temple-ink hover:bg-temple-gray"
@@ -436,14 +282,6 @@ export default function EventManagement({ events = [], setEvents }) {
           </nav>
         </footer>
       </section>
-
-      {dialog !== undefined && (
-        <EventDialog
-          event={dialog || undefined}
-          onClose={() => setDialog(undefined)}
-          onSave={saveEvent}
-        />
-      )}
     </main>
   );
 }

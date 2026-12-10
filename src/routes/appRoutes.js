@@ -14,8 +14,11 @@ import EditPrasadPage from "../pages/EditPrasadPage.jsx";
 import DonationManagement from "../pages/DonationManagement.jsx";
 import AddDonationPage from "../pages/AddDonationPage.jsx";
 import ViewDonationPage from "../pages/ViewDonationPage.jsx";
+import EditDonationPage from "../pages/EditDonationPage.jsx";
 import EventManagement from "../pages/EventManagement.jsx";
 import AddEventPage from "../pages/AddEventPage.jsx";
+import ViewEventPage from "../pages/ViewEventPage.jsx";
+import EditEventPage from "../pages/EditEventPage.jsx";
 import FestivalCalendarPage from "../pages/FestivalCalendarPage.jsx";
 import BookingManagement from "../pages/BookingManagement.jsx";
 import BookingDetailsPage from "../pages/BookingDetailsPage.jsx";
@@ -60,6 +63,11 @@ export const appRoutes = [
     name: "View Donation",
     path: "/donation/:donationId",
     component: ViewDonationPage,
+  },
+  {
+    name: "Edit Donation",
+    path: "/donation/:donationId/edit",
+    component: EditDonationPage,
   },
   {
     name: "Events",
@@ -110,6 +118,16 @@ export const appRoutes = [
     name: "Add Event",
     path: "/events/new",
     component: AddEventPage,
+  },
+  {
+    name: "View Event",
+    path: "/events/:eventId",
+    component: ViewEventPage,
+  },
+  {
+    name: "Edit Event",
+    path: "/events/:eventId/edit",
+    component: EditEventPage,
   },
   {
     name: "Add Prasad",
